@@ -1,5 +1,5 @@
 "use client"
-import { AppointmentModalDetailsSectionContainer } from "@/components/modals/appointment-modal-details-section-container"
+import { AppointmentModalDetailsSectionContainer } from "@/components/modals/AppointmentModalDetailsSectionContainer"
 import { StarIcon } from "lucide-react"
 import { useEditReviewStore } from "@/lib/store"
 import { useClientAppointments } from "@/lib/hooks/client/useClientAppointments"

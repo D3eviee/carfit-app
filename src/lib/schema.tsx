@@ -1,4 +1,9 @@
 import z from 'zod'
+import { SERVICES_CATEGORIES } from "@/lib/constants/search"
+import { DAYS_OF_WEEK } from "@/utils"
+
+const CATEGORY_NAMES: string[] = SERVICES_CATEGORIES.map((category) => category.name)
+const TIME_RE = /^([01]\d|2[0-3]):[0-5]\d$/
 
 export const supportFormSchema = z.object({
   name: z
@@ -24,138 +29,187 @@ export const supportFormSchema = z.object({
     .min(10, "Opisz dokładnie, czego dotyczy zgłoszenie")
     .max(1000, "Opis może mieć maksymalnie 1000 znaków"),
 })
-
 export type SupportFormSchema = z.infer<typeof supportFormSchema>
+
+
+// Shared fields – one definition for client and business forms
+const emailField = z
+  .string()
+  .trim()
+  .min(1, "Wprowadź adres e-mail")
+  .max(254, "Adres e-mail jest za długi")
+  .email({ message: "Nieprawidłowy format adresu email" })
+  .toLowerCase()
+
+const newPasswordField = z
+  .string()
+  .min(8, "Hasło musi mieć co najmniej 8 znaków")
+  .max(72, "Hasło może mieć maksymalnie 72 znaki")
+  .regex(/[A-Z]/, "Hasło musi zawierać co najmniej jedną wielką literę")
+  .regex(/\d/, "Hasło musi zawierać co najmniej jedną cyfrę")
+
+const phoneField = z
+  .string()
+  .transform((value) => value.replace(/\s/g, ""))
+  .refine((value) => /^\d{9}$/.test(value), { message: "Numer telefonu musi składać się z 9 cyfr" })
 
 export const clientOnboardingData = z.object({
   name: z
     .string()
-    .min(1, "Wprowadź imię i nazwisko"),
-  email: z
-    .string()
-    .min(1, "Wprowadź adres e-mail")
-    .email({message: "Nieprawidłowy adres email"}),
-  password: z
-    .string()
-    .min(8, "Hasło musi mieć co najmniej 8 znaków")
-    .regex(/[A-Z]/, "Hasło musi zawierać co najmniej jedną wielką literę")
-    .regex(/\d/, "Hasło musi zawierać co najmniej jedną cyfrę"),
-  phone: z
-    .string()
-    .transform((val) => val.replace(/\s/g, ''))
-    .refine((val) => /^\d{9}$/.test(val), { message: "Numer telefonu musi składać się z 9 cyfr",})
+    .trim()
+    .min(1, "Wprowadź imię i nazwisko")
+    .max(80, "Imię i nazwisko może mieć maksymalnie 80 znaków"),
+  email: emailField,
+  password: newPasswordField,
+  phone: phoneField,
 })
-
 export type ClientOnboardingData = z.infer<typeof clientOnboardingData>
 
-export const loginDataSchema = z.object({
-  email: z
-    .string()
-    .min(1, "Wprowadź adres e-mail")
-    .email({message: "Nieprawidłowy format adresu email"}),
-  password: z
-    .string()
-    .min(8, "Hasło musi mieć co najmniej 8 znaków")
-})
 
+export const loginDataSchema = z.object({
+  email: emailField,
+  password: z.string().min(1, "Wprowadź hasło").max(72, "Hasło jest za długie"),
+})
 export type LoginDataSchema = z.infer<typeof loginDataSchema>
 
 export const businessOnboardingSchema = z.object({
   email: z
     .string()
+    .trim()
     .min(1, "Wprowadź adres e-mail")
-    .max(50, "Wprowadź adres e-mail jest za długi")
-    .email({message: "Nieprawidłowy format adresu email"}),
+    .max(254, "Adres e-mail jest za długi")
+    .email({ message: "Nieprawidłowy format adresu email" })
+    .toLowerCase(),
   password: z
     .string()
     .min(8, "Hasło musi mieć co najmniej 8 znaków")
+    .max(72, "Hasło może mieć maksymalnie 72 znaki")
     .regex(/[A-Z]/, "Hasło musi zawierać co najmniej jedną wielką literę")
     .regex(/\d/, "Hasło musi zawierać co najmniej jedną cyfrę"),
   repeatedPassword: z
     .string()
-    .min(8, ({ message: "Hasło jest za krótkie" })),
+    .min(8, "Hasło jest za krótkie"),
   businessCategory: z
-    .string({ message: "Kategoria nie została wybrana" }),
+    .string({ message: "Kategoria nie została wybrana" })
+    .refine((value) => CATEGORY_NAMES.includes(value), "Kategoria nie została wybrana"),
   businessName: z
     .string()
-    .min(1, ({ message: "Brak nazwy biznesu" }))
-    .max(50),
+    .trim()
+    .min(1, "Brak nazwy biznesu")
+    .max(50, "Nazwa może mieć maksymalnie 50 znaków"),
   businessOwner: z
     .string()
-    .min(1, ({ message: "Podaj imię i nazwisko"}))
-    .max(40),
+    .trim()
+    .min(1, "Podaj imię i nazwisko")
+    .max(40, "Imię i nazwisko może mieć maksymalnie 40 znaków"),
   businessPhone: z
     .string()
-    .transform((val) => val.replace(/\s/g, ''))
-    .refine((val) => /^\d{9}$/.test(val), { message: "Numer telefonu musi składać się z 9 cyfr"}),
+    .transform((value) => value.replace(/\s/g, ""))
+    .refine((value) => /^\d{9}$/.test(value), { message: "Numer telefonu musi składać się z 9 cyfr" }),
   businessTown: z
     .string()
-    .min(1, { message: "Nie podano miasta" } ),
+    .trim()
+    .min(1, "Nie podano miasta")
+    .max(60, "Nazwa miasta jest za długa"),
   businessZipcode: z
     .string()
-    .regex(/^\d{2}-\d{3}$/, { message: "Nieprawidłowy format kodu pocztowego" }),
+    .trim()
+    .regex(/^\d{2}-\d{3}$/, "Nieprawidłowy format kodu pocztowego"),
   businessDistrict: z
     .string()
-    .min(1, { message: "Nie podano dzielnicy" } ),
+    .trim()
+    .min(1, "Nie podano dzielnicy")
+    .max(60, "Nazwa dzielnicy jest za długa"),
   businessStreet: z
     .string()
-    .min(1, { message: "Nie podano adresu" } ),
+    .trim()
+    .min(1, "Nie podano adresu")
+    .max(100, "Adres jest za długi"),
   businessDescription: z
     .string()
-    .min(1, {message: "Powiedz nam coś o sobie. Pole nie może być puste"})
-    .max(400, {message: "Osiągnięto maksymalną ilość znaków"})
+    .trim()
+    .min(1, "Powiedz nam coś o sobie. Pole nie może być puste")
+    .max(400, "Osiągnięto maksymalną ilość znaków"),
 })
-  
+export type BusinessOnboardingSchema = z.infer<typeof businessOnboardingSchema>
 // policyAcceptance: boolean(({ message: "Policy and privacy rules not accepted" }),),
 
-export type BusinessOnboardingSchema = z.infer<typeof businessOnboardingSchema>
+const passwordsMatch = {
+  check: (data: { password: string; repeatedPassword: string }) => data.password === data.repeatedPassword,
+  options: { path: ["repeatedPassword"], message: "Hasła muszą być identyczne" },
+}
 
-export const businessOnboardingEmailSchema = businessOnboardingSchema.pick({
-  email: true,
-  password: true,
-  repeatedPassword: true
-}).refine(
-  (d) => d.password === d.repeatedPassword,
-  { path: ["repeatedPassword"], message: "Hasła muszą być identyczne" }
-)
+// One schema per step
+export const businessOnboardingEmailSchema = businessOnboardingSchema
+  .pick({ email: true, password: true, repeatedPassword: true })
+  .refine(passwordsMatch.check, passwordsMatch.options)
+
+export const businessOnboardingInformationSchema = businessOnboardingSchema.pick({
+  businessName: true,
+  businessOwner: true,
+  businessPhone: true,
+})
+
+export const businessOnboardingAddressSchema = businessOnboardingSchema.pick({
+  businessTown: true,
+  businessDistrict: true,
+  businessZipcode: true,
+  businessStreet: true,
+})
+
+export const businessOnboardingAboutSchema = businessOnboardingSchema.pick({
+  businessDescription: true,
+})
 
 export type BusinessOnboardingEmailSchema = z.infer<typeof businessOnboardingEmailSchema>
+export type BusinessOnboardingInformationSchema = z.infer<typeof businessOnboardingInformationSchema>
+export type BusinessOnboardingAddressSchema = z.infer<typeof businessOnboardingAddressSchema>
+export type BusinessOnboardingAboutSchema = z.infer<typeof businessOnboardingAboutSchema>
+
+// Full account – used by the server action
+export const businessAccountSchema = businessOnboardingSchema.refine(passwordsMatch.check, passwordsMatch.options)
+
+export const workingDaysSchema = z
+  .array(
+    z
+      .object({
+        dayOfWeek: z.string().refine((day) => DAYS_OF_WEEK.includes(day), "Nieprawidłowy dzień"),
+        isOpen: z.boolean(),
+        open: z.string().regex(TIME_RE, "Nieprawidłowa godzina"),
+        close: z.string().regex(TIME_RE, "Nieprawidłowa godzina"),
+      })
+      .refine((day) => !day.isOpen || day.open < day.close, "Godzina otwarcia musi być przed zamknięciem")
+  )
+  .length(7)
+  .refine((days) => new Set(days.map((day) => day.dayOfWeek)).size === 7, "Każdy dzień musi wystąpić raz")
 
 //DASHBOARD
 // schema for changing personal information on dashboard profile page
-export const dashboardProfileEditPersonalData = z
-  .object({
-    owner: z
-      .string()
-      .min(1, "Wprowadź imię i nazwisko"),
-    email: z
-      .string()
-      .min(1, "Wprowadź adres e-mail")
-      .email({message: "Nieprawidłowy adres email"}),
-    phone: z
-      .string()
-      .transform((val) => val.replace(/\s/g, ''))
-      .refine((val) => /^\d{9}$/.test(val), { message: "Numer telefonu musi składać się z 9 cyfr",})
-  })
-export type DashboardProfileEditPersonalData= z.infer<typeof dashboardProfileEditPersonalData>
+// DASHBOARD
+// schema for changing personal information on dashboard profile page
+export const dashboardProfileEditPersonalData = z.object({
+  owner: z
+    .string()
+    .trim()
+    .min(1, "Wprowadź imię i nazwisko")
+    .max(40, "Imię i nazwisko może mieć maksymalnie 40 znaków"),
+  email: emailField,
+  phone: phoneField,
+})
 
-// schema for changing password
+export type DashboardProfileEditPersonalData = z.infer<typeof dashboardProfileEditPersonalData>
+
 export const changePasswordSchema = z
   .object({
-    currentPassword: z
-      .string()
-      .min(1, "Wprowadź obecne hasło"),
-    newPassword: z
-      .string()
-      .min(8, "Hasło musi mieć co najmniej 8 znaków")
-      .regex(/[A-Z]/, "Hasło musi zawierać co najmniej jedną wielką literę")
-      .regex(/\d/, "Hasło musi zawierać co najmniej jedną cyfrę"),
-    repeatNewPassword: z.string(),
+    currentPassword: z.string().min(1, "Wprowadź obecne hasło").max(72, "Hasło jest za długie"),
+    newPassword: newPasswordField,
+    repeatNewPassword: z.string().min(1, "Powtórz nowe hasło"),
   })
   .refine((data) => data.newPassword === data.repeatNewPassword, {
     message: "Hasła muszą się zgadzać",
     path: ["repeatNewPassword"],
   })
+
 export type ChangePasswordInput = z.infer<typeof changePasswordSchema>
 
 // schema for adding service

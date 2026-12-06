@@ -6,8 +6,8 @@ import { useForm } from "react-hook-form";
 import { FormError } from "../../../forms/FormError";
 import { Spinner } from "../../../spinner";
 import { ExitModalButton } from "../../exit-modal-button"
-import { FormLabel } from "@/components/forms/form-label";
-import { FormInput } from "@/components/forms/form-input";
+import { FormLabel } from "@/components/forms/FormLabel";
+import { FormInput } from "@/components/forms/FormInput";
 import { useEditService } from "@/lib/hooks/dashboard/useAddService";
 
  const timeOptions = [

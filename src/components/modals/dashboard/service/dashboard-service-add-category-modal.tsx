@@ -6,8 +6,8 @@ import { CategoryName, categoryNameSchema } from "@/lib/schema";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { ExitModalButton } from "../../exit-modal-button";
-import { FormLabel } from "@/components/forms/form-label";
-import { FormInput } from "@/components/forms/form-input";
+import { FormLabel } from "@/components/forms/FormLabel";
+import { FormInput } from "@/components/forms/FormInput";
 
 export const DasboardServicesAddCategoryModal = () =>  {
   const { register, handleSubmit, formState } = useForm<CategoryName>({

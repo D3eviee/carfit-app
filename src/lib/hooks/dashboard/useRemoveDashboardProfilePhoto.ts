@@ -1,24 +1,19 @@
 'use client'
-import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { useToastStore } from "@/lib/store";
-import { deleteDashboardProfileImage } from "@/app/dashboard/profile/actions";
+import { useMutation, useQueryClient } from "@tanstack/react-query"
+import { useToastStore } from "@/lib/store"
+import { BUSINESS_PROFILE_QUERY_KEY } from "./useBusinessProfile"
+import { deleteDashboardProfileImage } from "@/actions/dashboard/profile/actions"
 
 export const useRemoveDashboardProfilePhoto = () => {
   const queryClient = useQueryClient()
-  const showToast = useToastStore(store => store.showToast)
+  const showToast = useToastStore((store) => store.showToast)
+
   return useMutation({
-    mutationKey: ["removeDashboardProfilePhoto"],
-    mutationFn: async (imageUrl:string) => {
-      const response = await deleteDashboardProfileImage(imageUrl)
-      if (!response.success){
-        showToast(response.message, "error")
-        return
-      }
-      return response.data;
+    mutationFn: async () => {
+      const response = await deleteDashboardProfileImage()
+      if (!response.success) throw new Error(response.message)
     },
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["getDashboardProfilePhoto"] })
-      queryClient.invalidateQueries({ queryKey: ["getBusinessProfile"] })
-    } 
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: BUSINESS_PROFILE_QUERY_KEY }),
+    onError: (error) => showToast(error.message || "Nie udało się usunąć zdjęcia", "error"),
   })
 }

@@ -1,7 +1,7 @@
 'use client'
 import { FormError } from "@/components/forms/FormError";
-import { FormInput } from "@/components/forms/form-input";
-import { FormLabel } from "@/components/forms/form-label";
+import { FormInput } from "@/components/forms/FormInput";
+import { FormLabel } from "@/components/forms/FormLabel";
 import { Spinner } from "@/components/spinner";
 import { AddService, addServiceSchema } from "@/lib/schema";
 import { Service, ServicesCategory } from "@/lib/types";

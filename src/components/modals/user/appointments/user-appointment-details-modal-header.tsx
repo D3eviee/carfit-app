@@ -1,5 +1,5 @@
 'use client'
-import { DashboardReservationListItemStatus } from "@/components/dashboard/main/dashboard-reservation-list-item-status";
+import { DashboardReservationListItemStatus } from "@/components/dashboard/main/DashboardReservationListItemStatus";
 import { addMinutes, format } from "date-fns";
 import { pl } from "date-fns/locale";
 import { CalendarDaysIcon, Clock, MapPin } from "lucide-react";

@@ -1,37 +1,37 @@
-'use server';
-import jwt from 'jsonwebtoken';
-import { cookies } from 'next/headers';
+import "server-only"
+import jwt from "jsonwebtoken"
+import { cookies } from "next/headers"
 
-export const createSession = async (user: object) => {
-    if (!process.env.JWT_SECRET) {
-        throw new Error('JWT_SECRET is not defined in environment variables.');
-    }
+const SESSION_MAX_AGE = 60 * 60 * 24 * 7 // 7 days, in seconds
 
-    const token = jwt.sign(user, process.env.JWT_SECRET, { expiresIn: '7d'});
+// Single source of truth – import these wherever the cookies are read or deleted
+export const CLIENT_COOKIE = "ClientToken"
+export const BUSINESS_COOKIE = "BusinessToken"
 
-    const cookieStore = await cookies()
-    cookieStore.set('ClientToken', token, {
-        httpOnly: true,
-        maxAge: 60 * 60 * 24 * 7,
-        path: '/',
-    })
+type SessionSubject = { id: string }
 
-    return { success: true };
+const getJwtSecret = () => {
+  const secret = process.env.JWT_SECRET
+  if (!secret) throw new Error("JWT_SECRET is not defined in environment variables.")
+  return secret
 }
 
-export const createBusinessSession = async (service: object) => {
-    if (!process.env.JWT_SECRET) {
-        throw new Error('JWT_SECRET is not defined in environment variables.');
-    }
+const setSessionCookie = async (cookieName: string, otherCookieName: string, subject: SessionSubject) => {
+  // Only the id goes into the token – never email, phone or password hash
+  const token = jwt.sign({ id: subject.id }, getJwtSecret(), { expiresIn: SESSION_MAX_AGE })
 
-    const token = jwt.sign(service, process.env.JWT_SECRET, { expiresIn: '7d'});
+  const cookieStore = await cookies()
+  cookieStore.delete(otherCookieName) // one role at a time
+  cookieStore.set(cookieName, token, {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: "lax",
+    maxAge: SESSION_MAX_AGE,
+    path: "/",
+  })
 
-    const cookieStore = await cookies()
-    cookieStore.set('ServiceToken', token, {
-        httpOnly: true,
-        maxAge: 60 * 60 * 24 * 7,
-        path: '/',
-    })
-
-    return { success: true };
+  return { success: true }
 }
+
+export const createClientSession = (client: SessionSubject) => setSessionCookie(CLIENT_COOKIE, BUSINESS_COOKIE, client)
+export const createBusinessSession = (business: SessionSubject) => setSessionCookie(BUSINESS_COOKIE, CLIENT_COOKIE, business)

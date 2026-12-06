@@ -40,9 +40,12 @@ export function formatPhoneNumber(rawPhoneNumber: string) {
   return `+48 ${digits.slice(0, 3)} ${digits.slice(3, 6)} ${digits.slice(6, 9)}`
 }
 
+export const ALLOWED_IMAGE_TYPES = ["image/jpeg", "image/png"]
+export const MAX_IMAGE_BYTES = 5 * 1024 * 1024 // 5 MB
+
+// Client-side pre-check – the server checks again
 export function checkImageType(uploadedFile: File): FormData | null {
-  const validFileTypes = ["image/jpg", "image/jpeg", "image/png"]
-  if (!validFileTypes.includes(uploadedFile.type)) return null
+  if (!ALLOWED_IMAGE_TYPES.includes(uploadedFile.type) || uploadedFile.size > MAX_IMAGE_BYTES) return null
 
   const formData = new FormData()
   formData.append("image", uploadedFile)
@@ -129,4 +132,30 @@ export const getWarsawNow = () => getWarsawTime(new Date())
 export const timeToMinutes = (time: string) => {
   const [h, m] = time.split(":").map(Number)
   return h * 60 + (m || 0)
+}
+
+// "123456789" → "123 456 789" (for phone inputs while typing)
+export const formatPhoneInput = (value: string) =>
+  value.replace(/\D/g, "").slice(0, 9).replace(/(\d{3})(?=\d)/g, "$1 ")
+
+const WARSAW_DATE_KEY = new Intl.DateTimeFormat("en-CA", {
+  timeZone: "Europe/Warsaw",
+  year: "numeric",
+  month: "2-digit",
+  day: "2-digit",
+})
+
+// Calendar day in Poland, e.g. "2026-11-24"
+export const getWarsawDateKey = (date: Date) => WARSAW_DATE_KEY.format(date)
+
+// The exact moment of midnight in Poland, for the Polish day that contains `date`
+export const getWarsawStartOfDay = (date: Date) => {
+  const { minutes } = getWarsawTime(date)
+  return new Date(date.getTime() - minutes * 60_000 - date.getUTCSeconds() * 1000 - date.getUTCMilliseconds())
+}
+
+// Today's Polish calendar date as 12:00 UTC – safe to do date maths on in any server timezone
+export const getWarsawCalendarDate = (date: Date = new Date()) => {
+  const [year, month, day] = getWarsawDateKey(date).split("-").map(Number)
+  return new Date(Date.UTC(year, month - 1, day, 12))
 }

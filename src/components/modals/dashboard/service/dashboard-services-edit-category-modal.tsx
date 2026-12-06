@@ -6,8 +6,8 @@ import { FormError } from "../../../forms/FormError";
 import { Spinner } from "../../../spinner";
 import { ExitModalButton } from "../../exit-modal-button";
 import { useEditServiceCategory } from "@/lib/hooks/dashboard/useEditServiceCategory";;
-import { FormLabel } from "@/components/forms/form-label";
-import { FormInput } from "@/components/forms/form-input";
+import { FormLabel } from "@/components/forms/FormLabel";
+import { FormInput } from "@/components/forms/FormInput";
 
 type DashboardServiecsEditCategoryModalProps = {
   categoryId: string

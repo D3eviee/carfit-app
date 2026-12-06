@@ -1,10 +1,11 @@
 // actions/changePassword.ts
 "use server"
-import { businessAuth, logout } from "@/lib/auth"
 import bcrypt from "bcryptjs"
 import { ChangePasswordInput, changePasswordSchema, DashboardProfileEditPersonalData  } from "@/lib/schema"
 import prisma from "@/lib/db"
 import { deleteImageFromS3, uploadToS3 } from "@/lib/s3"
+import { businessAuth } from "@/lib/auth"
+import { logout } from "@/actions/auth/logout/actions"
 
 
 // DASHBARD/PROFILE ->  THIS FUNCTION CHECKS WHAT DATA IS PROVIDED, AND UPDATES DATABASE ACORINGINGLY

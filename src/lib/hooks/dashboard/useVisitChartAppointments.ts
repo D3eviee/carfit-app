@@ -3,10 +3,10 @@ import { getVisitChartData } from "@/app/dashboard/actions";
 
 export const useVisitChartAppointments = () => {
   return useQuery({
-    queryKey: ["getVisitChartData"],
+    queryKey: ["dashboard-visit-chart"],
     queryFn: async () => {
       const response = await getVisitChartData();
-      if (!response.success) return
+      if (!response.success) throw new Error(response.message)
       return response.data;
     },
     refetchInterval: 1000 * 60 * 15, 

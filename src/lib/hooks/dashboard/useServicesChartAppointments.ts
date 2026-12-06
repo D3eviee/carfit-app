@@ -6,7 +6,7 @@ export const useServicesChartAppointments = () => {
     queryKey: ["getServicesChartData"],
     queryFn: async () => {
       const response = await getServicesChartData();
-      if (!response.success) return
+      if (!response.success) throw new Error(response.message)
       return response.data;
     },
     staleTime: 1000 * 60 * 15,

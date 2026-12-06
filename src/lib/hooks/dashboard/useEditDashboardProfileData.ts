@@ -1,25 +1,26 @@
+'use client'
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useModalStore, useToastStore } from "@/lib/store";
 import { DashboardProfileEditPersonalData } from "@/lib/schema";
-import { updateDashboardProfileData } from "@/app/dashboard/profile/actions";
+import { BUSINESS_PROFILE_QUERY_KEY } from "./useBusinessProfile"
+import { updateDashboardProfileData } from "@/actions/dashboard/profile/actions";
 
-export const useEditDashboardProfileData = (oldData: DashboardProfileEditPersonalData) => {
+export const useEditDashboardProfileData = () => {
   const queryClient = useQueryClient();
   const showToast = useToastStore(store => store.showToast);
   const closeModal = useModalStore(store => store.closeModal);
 
   return useMutation({
-    mutationKey: ["saveDashboardProfileData"],
-    mutationFn: async (newData: DashboardProfileEditPersonalData) => {
-      const response = await updateDashboardProfileData(oldData, newData)
-      if (!response.success) return null
-      return response.data;
+    mutationFn: async (data: DashboardProfileEditPersonalData) => {
+      const response = await updateDashboardProfileData(data)
+      if (!response.success) throw new Error(response.message)
+      return response
     },
-    onSuccess: () => {
-      showToast("Zapisano zmiany", "success");
-      closeModal();
-      queryClient.invalidateQueries({queryKey: ["getBusinessProfile"]})
+    onSuccess: (response) => {
+      queryClient.invalidateQueries({ queryKey: BUSINESS_PROFILE_QUERY_KEY })
+      showToast(response.message, "success")
+      closeModal()
     },
-    onError: (err) => showToast(err.message || "Wystąpił błąd podczas zapisywania", "error"),
+    onError: (error) => showToast(error.message || "Nie udało się zapisać danych", "error"),
   });
 }

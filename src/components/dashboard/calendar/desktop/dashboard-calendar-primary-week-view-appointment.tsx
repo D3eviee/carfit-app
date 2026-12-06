@@ -4,7 +4,7 @@ import Image from "next/image";
 import client_profile_picture from "@/../public/default_user_image.png"
 import { displayAppointmentHours } from "@/utils";
 import { useModalStore } from "@/lib/store";
-import { DashboardAppointmentDetailsModal } from "@/components/modals/dashboard/appointment-details/dashboard-appointment-details-modal";
+import { DashboardAppointmentDetailsModal } from "@/components/modals/dashboard/appointment-details/DashboardAppointmentDetailsModal";
 
 export const DashboardCalendarPrimaryWeekViewAppointment = ({appointment}:{appointment:CalendarAppointmentOverviewProps}) => {
   const {clientImage, clientName, duration, reservationStart, service, status} = appointment

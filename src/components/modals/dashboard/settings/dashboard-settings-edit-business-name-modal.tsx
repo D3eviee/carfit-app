@@ -4,8 +4,8 @@ import { useForm } from "react-hook-form";
 import z from "zod";
 import { FormError } from "@/components/forms/FormError";
 import { Spinner } from "@/components/spinner";
-import { FormLabel } from "@/components/forms/form-label";
-import { FormInput } from "@/components/forms/form-input";
+import { FormLabel } from "@/components/forms/FormLabel";
+import { FormInput } from "@/components/forms/FormInput";
 import { ExitModalButton } from "../../exit-modal-button";
 import { useSettingsSaveBusinessName } from "@/lib/hooks/dashboard/useSettingsSaveBusinessName";
 

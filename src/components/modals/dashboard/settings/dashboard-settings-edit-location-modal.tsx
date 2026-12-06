@@ -4,8 +4,8 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { ModalButtonBack } from "@/components/buttons/modal-back-button";
 import { FormError } from "@/components/forms/FormError";
 import { LocationSettings, locationSettingsSchema } from "@/lib/schema";
-import { FormLabel } from "@/components/forms/form-label";
-import { FormInput } from "@/components/forms/form-input";
+import { FormLabel } from "@/components/forms/FormLabel";
+import { FormInput } from "@/components/forms/FormInput";
 import { useSettingUpdateLocation } from "@/lib/hooks/dashboard/useSettingsUpdateLocation";
 import { DashboardSettingSaveButton } from "./dashboard-settings-save-button";
 

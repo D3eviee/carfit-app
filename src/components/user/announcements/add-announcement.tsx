@@ -1,12 +1,12 @@
 'use client'
-import { CloseButton } from "@/components/buttons/ButtonClose";
+import { ButtonClose } from "@/components/buttons/ButtonClose";
 import { FormError } from "@/components/forms/FormError";
 import { useModalStore } from "@/lib/store";
 import { useForm } from "react-hook-form";
 import { Spinner } from "@/components/spinner";
 import { Error } from "@/components/error";
-import { FormLabel } from "@/components/forms/form-label";
-import { FormInput } from "@/components/forms/form-input";
+import { FormLabel } from "@/components/forms/FormLabel";
+import { FormInput } from "@/components/forms/FormInput";
 import { useClientCars } from "@/lib/hooks/client/cars/useClientCars";
 import { SERVICES_CATEGORIES } from "@/lib/constants/search";
 
@@ -32,7 +32,7 @@ export default function AddAnnouncementsModal(){
    <div className="flex flex-col px-8 pt-6 pb-3 bg-white backdrop-blur-[3px] ring-1 ring-white inset-shadow-white rounded-2xl w-3xl  space-y-5">
       <div className="flex flex-row justify-between items-center">
         <h1 className="text-black">Nowe zgłoszenie</h1>
-        <CloseButton onCloseFn={closeModal}/>
+        <ButtonClose onCloseFn={closeModal}/>
       </div>
 
       <div className="flex flex-col gap-4">

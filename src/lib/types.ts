@@ -150,13 +150,13 @@ export type CalendarDayViewEventProps = {
 }
 
 export type AppoinmentProps = {
-  appointmentId: string,
-  status: string,
+  appointmentId: string
+  status: string
   clientPhone: string
   clientName: string
-  clientImage: string
-  clientMessage: string
-  clientCar: string
+  clientImage: string | null
+  clientMessage: string | null
+  clientCar: string | null
   duration: number
   reservationStart: Date
   charge: number

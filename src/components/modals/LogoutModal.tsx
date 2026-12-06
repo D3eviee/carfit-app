@@ -1,17 +1,19 @@
 'use client'
-import { logout } from "@/lib/auth"
-import { useMobileNavigationStore, useModalStore, useToastStore } from "@/lib/store"
-import { useRouter } from "next/navigation"
-import { ExitModalButton } from "./exit-modal-button"
 import { useTransition } from "react"
+import { useRouter } from "next/navigation"
+import { useQueryClient } from "@tanstack/react-query"
+import { useMobileNavigationStore, useModalStore, useToastStore } from "@/lib/store"
+import { ExitModalButton } from "./exit-modal-button"
+import { logout } from "@/actions/auth/logout/actions"
 
 export const LogoutModal = () => {
   const router = useRouter()
+  const queryClient = useQueryClient()
   const [isPending, startTransition] = useTransition()
   const showToast = useToastStore((store) => store.showToast)
   const closeModal = useModalStore((store) => store.closeModal)
   const closeMenu = useMobileNavigationStore((store) => store.closeMenu)
-  
+
   const handleLogout = () => {
     startTransition(async () => {
       try {
@@ -21,6 +23,7 @@ export const LogoutModal = () => {
         return
       }
 
+      queryClient.clear() // nothing from this account stays in the cache
       closeModal()
       closeMenu()
       router.replace("/")
@@ -28,14 +31,13 @@ export const LogoutModal = () => {
       showToast("Wylogowano", "success")
     })
   }
-  
+
   return (
     <div className="flex w-[min(360px,calc(100vw-32px))] flex-col gap-8 rounded-4xl bg-[#F2F2F7] px-4 pb-4 pt-8">
       <p className="text-middle font-semibold leading-tight text-main-black">Czy na pewno chcesz się wylogować?</p>
 
       <div className="flex w-full flex-row gap-2.5">
-        <ExitModalButton/>
-
+        <ExitModalButton />
         <button
           type="button"
           onClick={handleLogout}

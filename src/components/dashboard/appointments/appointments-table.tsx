@@ -10,7 +10,7 @@ import { Spinner } from "@/components/spinner";
 import { Error } from "@/components/error";
 import { AppointmentsTableFilters } from "@/components/dashboard/appointments/appointments-table-filters";
 import { useModalStore } from "@/lib/store";
-import { DashboardAppointmentDetailsModal } from "@/components/modals/dashboard/appointment-details/dashboard-appointment-details-modal";
+import { DashboardAppointmentDetailsModal } from "@/components/modals/dashboard/appointment-details/DashboardAppointmentDetailsModal";
 import { useTableAppointments } from "@/lib/hooks/dashboard/useTableAppointments";
 import { useState } from "react";
 

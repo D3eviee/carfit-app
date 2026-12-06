@@ -1,5 +1,5 @@
 'use client'
-import { DashboardProfileDeleteAccountModal } from "@/components/modals/dashboard/profile/dashboard-profile-delete-account-modal"
+import { DashboardProfileDeleteAccountModal } from "@/components/modals/dashboard/profile/DashboardProfileDeleteAccountModal"
 import { useModalStore } from "@/lib/store"
 
 export const DashboardProfileDeleteProfileButton = () => {

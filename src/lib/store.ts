@@ -5,9 +5,27 @@ import { WorkingDay } from "./types";
 import { ReactNode } from "react";
 import { v4 as uuidv4 } from 'uuid';
 
-export type BusinessOnboardingStore = Partial<BusinessOnboardingSchema> & {
-    setBusinessOnboardingData: (data: Partial<BusinessOnboardingSchema>) => void;
-    resetData: () => void
+// BUSINESS ONBOARDING STORE
+type BusinessOnboardingData = Partial<BusinessOnboardingSchema>
+
+const EMPTY_BUSINESS_ONBOARDING: BusinessOnboardingData = {
+  email: "",
+  password: "",
+  repeatedPassword: "",
+  businessCategory: "",
+  businessName: "",
+  businessOwner: "",
+  businessPhone: "",
+  businessTown: "",
+  businessZipcode: "",
+  businessDistrict: "",
+  businessStreet: "",
+  businessDescription: "",
+}
+
+export type BusinessOnboardingStore = BusinessOnboardingData & {
+  setBusinessOnboardingData: (data: BusinessOnboardingData) => void
+  resetData: () => void
 }
 
 export const useBusinessOnboardingStore = create<BusinessOnboardingStore>()((set) => ({
@@ -28,36 +46,41 @@ export const useBusinessOnboardingStore = create<BusinessOnboardingStore>()((set
     })
 }))
 
+// WORKING DAYS STORE
+const DEFAULT_WORKING_DAYS: WorkingDay[] = [
+  { isOpen: true, dayOfWeek: "Poniedziałek", open: "07:00", close: "18:00" },
+  { isOpen: true, dayOfWeek: "Wtorek", open: "07:00", close: "18:00" },
+  { isOpen: true, dayOfWeek: "Środa", open: "07:00", close: "18:00" },
+  { isOpen: true, dayOfWeek: "Czwartek", open: "07:00", close: "18:00" },
+  { isOpen: true, dayOfWeek: "Piątek", open: "07:00", close: "18:00" },
+  { isOpen: false, dayOfWeek: "Sobota", open: "07:00", close: "18:00" },
+  { isOpen: false, dayOfWeek: "Niedziela", open: "07:00", close: "18:00" },
+]
+
 interface WorkingDaysStore {
-    days: WorkingDay[];
-    updateIsOpen: (dayName: string, value: boolean) => void;
-    updateWorkingHours: (dayName: string, open: string, close:string) => void
+  days: WorkingDay[]
+  updateIsOpen: (dayName: string, value: boolean) => void
+  updateWorkingHours: (dayName: string, open: string, close: string) => void
+  resetDays: () => void
 }
 
 export const useWorkingDays = create<WorkingDaysStore>()((set) => ({
-    days: [
-      { isOpen: true, dayOfWeek: "Poniedziałek", open: "07:00", close: "18:00" },
-      { isOpen: true, dayOfWeek: "Wtorek", open: "07:00", close: "18:00" },
-      { isOpen: true, dayOfWeek: "Środa", open: "07:00", close: "18:00" },
-      { isOpen: true, dayOfWeek: "Czwartek", open: "07:00", close: "18:00" },
-      { isOpen: true, dayOfWeek: "Piątek", open: "07:00", close: "18:00" },
-      { isOpen: false, dayOfWeek: "Sobota", open: "07:00", close: "18:00" },
-      { isOpen: false, dayOfWeek: "Niedziela", open: "07:00", close: "18:00" }
-    ],
-  
-    updateIsOpen: (dayName, value) =>
-      set((state) => ({
-        days: state.days.map((day) =>
-          day.dayOfWeek === dayName ? {...day, isOpen: value} : day
-        ),
+  days: DEFAULT_WORKING_DAYS,
+
+  updateIsOpen: (dayName, value) =>
+    set((state) => ({
+      days: state.days.map((day) => (day.dayOfWeek === dayName ? { ...day, isOpen: value } : day)),
     })),
 
-    updateWorkingHours: (dayName, open, close) => {
-      set((state) => ({ days: state.days.map((day) =>  day.dayOfWeek === dayName ? {...day, close: close, open: open} : day )}))
-    }
+  updateWorkingHours: (dayName, open, close) =>
+    set((state) => ({
+      days: state.days.map((day) => (day.dayOfWeek === dayName ? { ...day, open, close } : day)),
+    })),
+
+  resetDays: () => set({ days: DEFAULT_WORKING_DAYS }),
 }))
   
-//REFACTORED
+
 // THIS STORE IS USED ON CLIENT SIDE WHEN BOOKING APPOINTMENT
 type CalendarStoreProps = {
   todayDate: Date
@@ -79,7 +102,7 @@ export const useCalendarStore = create<CalendarStoreProps>((set) => ({
   resetCalendarStore: () => set(() => ({ todayDate: new Date(), activeDate: new Date(), selectedDate: new Date() })),
 }))
 
-//REFACTORED
+
 // Booking appointment state
 type AppointmentStoreProps = {
   clientMessage: string

@@ -5,11 +5,11 @@ const BUSINESS_PATHS = ['/dashboard']
 const USER_PATHS = ['/user']
 
 const middlewareAuth = (req: NextRequest) => {
-    const serviceToken = req.cookies.get("ServiceToken")?.value || null
+    const BusinessToken = req.cookies.get("BusinessToken")?.value || null
     const clientToken = req.cookies.get("ClientToken")?.value || null
 
 
-    if (serviceToken) return { role: "BUSINESS" }
+    if (BusinessToken) return { role: "BUSINESS" }
     else if (clientToken) return { role: "CLIENT" }
     else return { role: "UNSIGNED" }
 }

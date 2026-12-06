@@ -1,4 +1,4 @@
-import { AppointmentModalDetailsSectionContainer } from "@/components/modals/appointment-modal-details-section-container"
+import { AppointmentModalDetailsSectionContainer } from "@/components/modals/AppointmentModalDetailsSectionContainer"
 
 type UserAppointmentDetailsModalNotesProps = {
     clientMessage:string

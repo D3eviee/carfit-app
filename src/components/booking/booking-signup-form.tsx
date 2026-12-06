@@ -6,8 +6,8 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { ClientOnboardingData, clientOnboardingData } from "@/lib/schema";
 import { useModalStore, useToastStore } from "@/lib/store";
 import { createClientProfile } from "@/app/(auth)/(client)/onboarding/actions";
-import { FormLabel} from "../forms/form-label";
-import { FormInput } from "../forms/form-input";
+import { FormLabel} from "../forms/FormLabel";
+import { FormInput } from "../forms/FormInput";
 import { FormError } from "../forms/FormError";
 
 

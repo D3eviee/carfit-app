@@ -1,5 +1,5 @@
 'use client'
-import { DashboardAppointmentDetailsModal } from "@/components/modals/dashboard/appointment-details/dashboard-appointment-details-modal"
+import { DashboardAppointmentDetailsModal } from "@/components/modals/dashboard/appointment-details/DashboardAppointmentDetailsModal"
 import { useModalStore } from "@/lib/store"
 import { CalendarAppointmentOverviewProps } from "@/lib/types"
 import { cn } from "@/utils"
