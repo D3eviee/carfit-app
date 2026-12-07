@@ -221,25 +221,28 @@ export const changePasswordSchema = z
 
 export type ChangePasswordInput = z.infer<typeof changePasswordSchema>
 
-// schema for adding service
-export const addServiceSchema = z.object({
-    name: z
-      .string()
-      .min(1,  {message:"Podaj nazwę usługi"}),
-    categoryId: z
-      .string()
-      .min(1,  {message:"Przyspisz usługę do kategorii"}),
-    price: z
-      .string()
-      .min(1, {message:"Podaj cenę usługi"}),
-    description: z
-      .string()
-      .min(1, {message:"Opisz usługę"}),
-    duration: z
-      .number()  
+
+// DASHBOARD -> SERVICES
+export const categoryNameSchema = z.object({
+  categoryName: z.string().trim().min(1, "Podaj nazwę kategorii").max(50, "Nazwa może mieć maksymalnie 50 znaków"),
 })
+export type CategoryName = z.infer<typeof categoryNameSchema>
 
+export const SERVICE_NAME_MAX = 100
+export const SERVICE_DESCRIPTION_MAX = 250
 
+export const addServiceSchema = z.object({
+  name: z.string().trim().min(1, "Podaj nazwę usługi").max(SERVICE_NAME_MAX, `Nazwa może mieć maksymalnie ${SERVICE_NAME_MAX} znaków`),
+  description: z.string().trim().max(SERVICE_DESCRIPTION_MAX, `Opis może mieć maksymalnie ${SERVICE_DESCRIPTION_MAX} znaków`),
+  categoryId: z.string().min(1, "Wybierz kategorię"),
+  price: z.string().trim().regex(/^\d{1,6}([.,]\d{1,2})?$/, "Podaj cenę, np. 150 lub 99,99"),
+  duration: z
+    .number()
+    .int()
+    .min(15, "Wybierz czas trwania")
+    .max(360, "Maksymalny czas to 6h")
+    .refine((minutes) => minutes % 15 === 0, "Nieprawidłowy czas trwania"),
+})
 export type AddService = z.infer<typeof addServiceSchema>
 
 // CLIENT PROFILE SCHEMAS
@@ -258,17 +261,6 @@ export const changeClientProfileData = z.object({
     .refine((val) => /^\d{9}$/.test(val), { message: "Numer telefonu musi składać się z 9 cyfr",})
 })
 export type ChangeClientProfileData = z.infer<typeof changeClientProfileData> 
-
-
-
-//DASHBOARD
-export const categoryNameSchema = z.object({
-  categoryName: z
-  .string()
-  .min(1, {message: "Podaj nazwę kategorii"})
-  .max(30, {message: "Przekroczono dopuszczają liczbę zanków"})
-})
-export type CategoryName = z.infer<typeof categoryNameSchema> 
 
 // schema for adding service
 export const addNewAppointmentManualSchema = z.object({

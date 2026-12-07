@@ -1,23 +1,7 @@
-import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { editCategoryName } from "@/app/dashboard/services/actions";
-import { useModalStore, useToastStore } from "../../store";
+'use client'
+import { SERVICES_QUERY_KEY } from "@/lib/hooks/useBusinessServices"
+import { useActionMutation } from "./useActionMutation"
+import { editCategoryName } from "@/actions/dashboard/services/actions"
 
-export const useEditServiceCategory = (categoryId: string) => {
-  const queryClient = useQueryClient();
-  const showToast = useToastStore(s => s.showToast);
-  const closeModal = useModalStore(s => s.closeModal);
-
-  return useMutation({
-    mutationFn: async (categoryName: string) => {
-      const response = await editCategoryName(categoryId, categoryName.trim())
-      if (!response.success) throw new Error(response.message);
-      return response.data;
-    },
-    onSuccess: () => {
-      showToast("Zapisano zmiany", "success");
-      closeModal();
-      queryClient.invalidateQueries({ queryKey: ["getServicesForBusiness"] })
-    },
-    onError: (err) => showToast(err.message || "Wystąpił błąd podczas edycji kategorii", "error"),
-  });
-}
+export const useEditServiceCategory = (categoryId: string) =>
+  useActionMutation<string>((categoryName) => editCategoryName(categoryId, categoryName), [SERVICES_QUERY_KEY])

@@ -1,29 +1,8 @@
-import { editService } from "@/app/dashboard/services/actions"
-import { useModalStore, useToastStore } from "@/lib/store"
-import { Service } from "@/lib/types"
-import { useMutation, useQueryClient } from "@tanstack/react-query"
+'use client'
+import { AddService } from "@/lib/schema"
+import { SERVICES_QUERY_KEY } from "@/lib/hooks/useBusinessServices"
+import { useActionMutation } from "./useActionMutation"
+import { editService } from "@/actions/dashboard/services/actions"
 
-export const useEditService = (serviceId:string) => {
-    const queryClient = useQueryClient()
-    const closeModal = useModalStore(store => store.closeModal)
-    const showToast = useToastStore(store => store.showToast)
-
-    return useMutation({
-        mutationKey: ["useEditService"],
-        mutationFn: async (data:Service) => {
-          const editedData = { id: serviceId, ...data }
-          const response = await editService(editedData)
-          if(!response.success) {
-            showToast(response.message, "error")
-            return 
-          }
-        closeModal()
-        showToast(response.message, "success")
-        return response.data
-    },
-    onSuccess: () =>{
-      queryClient.invalidateQueries({ queryKey: ["getServicesForBusiness"] })
-      closeModal()
-    }
-  })
-}
+export const useEditService = (serviceId: string) =>
+  useActionMutation<AddService>((data) => editService(serviceId, data), [SERVICES_QUERY_KEY])

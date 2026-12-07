@@ -10,12 +10,12 @@ import { DashboardCalendarModalDateSelect } from "./dashabord-calendar-modal-dat
 import { DashboardCalendarModalTimeSelect } from "./dashabord-calendar-modal-time-select";
 import { DashboardCalendarModalNameInput } from "./dashabord-calendar-modal-name-input";
 import { DashboardCalendarModalPhoneInput } from "./dashabord-calendar-modal-phone-input";
-import { useBusienessServices } from "@/lib/hooks/useBusinessServices";
 import { useBusienessWorkingHours } from "@/lib/hooks/useBusinessWorkingHours";
 import { ExitModalButton } from "../../exit-modal-button";
 import { useAddNewAppointmentManually } from "@/lib/hooks/dashboard/useAddNewAppointmentManully";
 import { DashboardCalendarModalCarInput } from "./dashabord-calendar-modal-car-input";
 import { DashboardCalendarModalDescriptionInput } from "./dashabord-calendar-modal-description-input";
+import { useBusinessServices } from "@/lib/hooks/useBusinessServices";
 
 export const DashboardCalendarAddAppointmetModal = () => {
   const { register, handleSubmit, watch, formState} = useForm<AddNewAppointmentManual>({
@@ -54,7 +54,7 @@ export const DashboardCalendarAddAppointmetModal = () => {
   }
 
   //GETTING SERVICES AND WORKING HOURS DATA FOR SELECTS
-  const { data: servicesData, status: businessCategoriesStatus} = useBusienessServices()
+  const { data: servicesData, status: businessCategoriesStatus} = useBusinessServices()
   const { data: workingHoursData, status: workingDaysDataStatus } = useBusienessWorkingHours()
   if(workingDaysDataStatus === "pending") return <Spinner/>
   if(workingDaysDataStatus === "error") return <Error/>
