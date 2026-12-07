@@ -31,7 +31,6 @@ export const supportFormSchema = z.object({
 })
 export type SupportFormSchema = z.infer<typeof supportFormSchema>
 
-
 // Shared fields – one definition for client and business forms
 const emailField = z
   .string()
