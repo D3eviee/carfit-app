@@ -1,13 +1,16 @@
-import { useQuery } from "@tanstack/react-query";
-import { getAppointmentsTableData } from "@/app/dashboard/appointments/actions";
+'use client'
+import { getAppointmentsTableData } from "@/actions/dashboard/appointments/actions"
+import { useQuery } from "@tanstack/react-query"
+
+export const APPOINTMENTS_TABLE_QUERY_KEY = ["appointments-table"] as const
 
 export const useTableAppointments = () => {
   return useQuery({
-    queryKey: ["getTableAppointments"],
+    queryKey: APPOINTMENTS_TABLE_QUERY_KEY,
     queryFn: async () => {
-      const response = await getAppointmentsTableData();
-      if (!response.success) return
-      return response.data;
+      const response = await getAppointmentsTableData()
+      if (!response.success) throw new Error(response.message)
+      return response.data
     },
-  });
+  })
 }

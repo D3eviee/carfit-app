@@ -1,5 +1,5 @@
 import { DashboardPageHeader } from "@/components/dashboard/DashboardPageHeader";
-import { AppointmentsTable } from "@/components/dashboard/appointments/appointments-table";
+import { AppointmentsTable } from "@/components/dashboard/appointments/AppointmentsTable";
 
 export default function Appointments() {
   return (
