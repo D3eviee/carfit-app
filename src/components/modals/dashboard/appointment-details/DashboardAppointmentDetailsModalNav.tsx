@@ -1,4 +1,4 @@
-import { ModalButtonBack } from "@/components/buttons/modal-back-button";
+import { ModalButtonBack } from "@/components/buttons/ModalButtonBack";
 
 export const DashboardAppointmentDetailsModalNav = () => {
   return (

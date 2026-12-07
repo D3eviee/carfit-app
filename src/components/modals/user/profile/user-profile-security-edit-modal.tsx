@@ -1,7 +1,7 @@
 'use client'
 import { SubmitHandler, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { ModalButtonBack } from "../../../buttons/modal-back-button";
+import { ModalButtonBack } from "../../../buttons/ModalButtonBack";
 import { ChangePasswordInput, changePasswordSchema } from "@/lib/schema"
 import { FormError } from "../../../forms/FormError";
 import { UserProfileModalSubmitButton } from "./user-profile-modal-submit-button";

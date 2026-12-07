@@ -1,6 +1,6 @@
 'use client'
 import { AppointmentDetails} from "@/lib/types";
-import { ModalButtonBack } from "@/components/buttons/modal-back-button";
+import { ModalButtonBack } from "@/components/buttons/ModalButtonBack";
 import { UserAppointmentDetailsModalHeader } from "./user-appointment-details-modal-header";
 import { UserAppointmentDetailsModalServices } from "./user-appointment-details-modal-services";
 import { UserAppointmentDetailsModalNotes } from "./user-appointment-details-modal-notes";

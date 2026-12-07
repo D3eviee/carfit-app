@@ -1,24 +1,9 @@
-import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { deleteBusinessGalleryImage } from "@/app/dashboard/settings/actions";
-import { useModalStore, useToastStore } from "@/lib/store";
+'use client'
+import { deleteBusinessGalleryImage } from "@/actions/dashboard/settings/actions"
+import { useSettingsMutation } from "./useSettingsMutation"
+import { SETTINGS_GALLERY_QUERY_KEY } from "./useSettingsBusinessImages"
+import { SETTINGS_VISIBILITY_QUERY_KEY } from "./useSettingsVisibiltyCheck"
 
-export const useSettingsDeleteImage = () => {
-  const queryClient = useQueryClient()
-  const showToast = useToastStore(store => store.showToast)
-  const closeModal = useModalStore(store => store.closeModal)
-  return useMutation({
-    mutationKey: ["deleteGalleryImage"],
-    mutationFn: async (imageId:string) => {
-      const response = await deleteBusinessGalleryImage(imageId);
-      if(!response.success){
-        showToast(response.message, "error")
-      }
-      return response.data;
-    },
-    onSuccess: () => {
-      showToast("Zapisano zmiany", "success")
-      closeModal()
-      queryClient.invalidateQueries({queryKey: ["getBusinessGalleryImages"]})
-    }
-  });
-}
+// Toast + refresh gallery and the visibility photo count + close the modal
+export const useSettingsDeleteImage = () =>
+  useSettingsMutation<string>(deleteBusinessGalleryImage, [SETTINGS_GALLERY_QUERY_KEY, SETTINGS_VISIBILITY_QUERY_KEY])

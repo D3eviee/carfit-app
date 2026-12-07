@@ -1,5 +1,5 @@
 import { Service } from "@/lib/types";
-import { ModalButtonBack } from "../../../buttons/modal-back-button";
+import { ModalButtonBack } from "../../../buttons/ModalButtonBack";
 import { displayAppointmentTime } from "@/utils";
 
 export const ServiceDetailsModal = ({service}: {service:Service}) =>  {

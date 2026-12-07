@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { BookingLoginForm } from "../booking/booking-login-form";
 import { BookingSignupForm } from "../booking/booking-signup-form";
-import { ModalButtonBack } from "../buttons/modal-back-button";
+import { ModalButtonBack } from "../buttons/ModalButtonBack";
 import { FormSwitcher } from "../form-switcher";
 
 export const BookinLoginModal = () =>  {

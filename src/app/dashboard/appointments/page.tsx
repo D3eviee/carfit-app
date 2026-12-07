@@ -1,4 +1,4 @@
-import { DashboardPageHeader } from "@/components/dashboard/dashboard-page-header";
+import { DashboardPageHeader } from "@/components/dashboard/DashboardPageHeader";
 import { AppointmentsTable } from "@/components/dashboard/appointments/appointments-table";
 
 export default function Appointments() {

@@ -6,14 +6,8 @@ import { AuthSubmitButton } from '../AuthSubmitButton';
 import { FormError } from '@/components/forms/FormError';
 import { AuthFormLabel } from '../AuthFormLabel';
 import { AuthFormInput } from '../AuthFormInput';
+import { formatZipcodeInput } from '@/utils';
 
-// "12345" → "12-345"; adds the dash after 2 digits while typing, not while deleting
-const formatZipcodeInput = (value: string, isDeleting: boolean) => {
-  const digits = value.replace(/\D/g, "").slice(0, 5)
-  if (digits.length > 2) return `${digits.slice(0, 2)}-${digits.slice(2)}`
-  if (digits.length === 2 && !isDeleting) return `${digits}-`
-  return digits
-}
 
 const TEXT_FIELDS = [
   { id: "businessTown", label: "Miasto", autoComplete: "address-level2" },

@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ModalButtonBack } from "../../../buttons/modal-back-button";
+import { ModalButtonBack } from "../../../buttons/ModalButtonBack";
 
 type ServiceGalleryModalProps = {
   images:{

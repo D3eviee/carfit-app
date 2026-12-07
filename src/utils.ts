@@ -159,3 +159,11 @@ export const getWarsawCalendarDate = (date: Date = new Date()) => {
   const [year, month, day] = getWarsawDateKey(date).split("-").map(Number)
   return new Date(Date.UTC(year, month - 1, day, 12))
 }
+
+// "12345" → "12-345"; adds the dash after 2 digits while typing, not while deleting
+export const formatZipcodeInput = (value: string, isDeleting: boolean) => {
+  const digits = value.replace(/\D/g, "").slice(0, 5)
+  if (digits.length > 2) return `${digits.slice(0, 2)}-${digits.slice(2)}`
+  if (digits.length === 2 && !isDeleting) return `${digits}-`
+  return digits
+}

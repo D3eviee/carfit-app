@@ -2,7 +2,7 @@
 import { FormError } from "@/components/forms/FormError";
 import { useForm } from "react-hook-form";
 import { Spinner } from "../../../spinner";
-import { ModalButtonBack } from "../../../buttons/modal-back-button";
+import { ModalButtonBack } from "../../../buttons/ModalButtonBack";
 import { AddNewCar, addNewCarSchema } from "@/lib/schema";
 import { UserProfileModalLabel } from "./user-profile-modal-label";
 import { UserProfileModalInput } from "./user-profile-modal-input";

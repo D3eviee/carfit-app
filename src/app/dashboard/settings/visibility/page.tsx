@@ -1,35 +1,42 @@
 'use client'
-import { useState } from 'react';
-import { DashboardSettingsBreadcrumb } from '@/components/dashboard/settings/dashboard-settings-breadcrumb';
-import { DasboardSettingsSideMenu } from '@/components/dashboard/settings/dashboard-settings-side-menu';
-import { Spinner } from '@/components/spinner';
-import { Error } from '@/components/error';
-import { SettingsPageHeader } from '@/components/dashboard/settings/settings-page-header';
-import { DashboardSettingsVisibilityToggle } from '@/components/dashboard/settings/visibility/dashboard-settings-visibility-toggle';
-import { DashboardSettingsVisibilityRequirements } from '@/components/dashboard/settings/visibility/dashboard-settings-visibility-requirements';
-import { useSettingsVisibilityCheck } from '@/lib/hooks/dashboard/useSettingsVisibiltyCheck';
+import { useState } from "react"
+import { Spinner } from "@/components/spinner"
+import { Error } from "@/components/error"
+import { MIN_GALLERY_IMAGES, MIN_SERVICES } from "@/lib/constants/visibility"
+import { useSettingsVisibilityCheck } from "@/lib/hooks/dashboard/useSettingsVisibiltyCheck"
+import { DashboardSettingsVisibilityToggle } from "@/components/dashboard/settings/visibility/DashboardSettingsVisibilityToggle"
+import { DashboardSettingsVisibilityRequirements } from "@/components/dashboard/settings/visibility/DashboardSettingsVisibilityRequirements"
+import { DashboardSettingsBreadcrumb } from "@/components/dashboard/settings/DashboardSettingsBreadcrumb"
+import { DashboardSettingsSideMenu } from "@/components/dashboard/settings/DashboardSettingsSideMenu"
+import { SettingsPageHeader } from "@/components/dashboard/settings/SettingsPageHeader"
 
-export default function VisibilitySetting() {
-  const [openView, setOpenView] = useState<string>("visibility")
-  const {data, status} = useSettingsVisibilityCheck()
-  if(status =="pending" ) return <Spinner color='#000'/>
-  if(status =="error") return <Error/>
-  const {imageCount, isPublic, serviceCount } = data
-  const isToggleDisabled = !(imageCount >= 3 && serviceCount >= 1)
+const PAGES = [{ title: "Szczegóły", view: "visibility" }]
+
+export default function VisibilitySettingsPage() {
+  const [openView, setOpenView] = useState("visibility")
+  const { data, status } = useSettingsVisibilityCheck()
+
+  if (status === "pending") return <Spinner color="#000" />
+  if (status === "error") return <Error />
+
+  const { imageCount, serviceCount, isPublic } = data
+  const meetsRequirements = imageCount >= MIN_GALLERY_IMAGES && serviceCount >= MIN_SERVICES
+  // Switching OFF is always allowed – only publishing needs the setup
+  const isToggleDisabled = !isPublic && !meetsRequirements
 
   return (
-    <div className='flex flex-col gap-5'>
-      <DashboardSettingsBreadcrumb parentPage='Ustawienia' thisPage='Widoczność'/>
+    <div className="flex flex-col gap-5">
+      <DashboardSettingsBreadcrumb parentPage="Ustawienia" thisPage="Widoczność" />
       <div className="w-full flex flex-col gap-8 md:flex-row">
-        <DasboardSettingsSideMenu changeViewFn={setOpenView} openView={openView} pages={[{title:"Szczegóły", view: "visibility" }]}/>
+        <DashboardSettingsSideMenu changeViewFn={setOpenView} openView={openView} pages={PAGES} />
         <div className="w-full flex flex-col gap-5 lg:max-w-1/2">
-          <SettingsPageHeader title="Ustawienia widoczności" description="Pozwól klientom na znalezienie swojego serwisu."/>
+          <SettingsPageHeader title="Ustawienia widoczności" description="Pozwól klientom na znalezienie swojego serwisu." />
           <div className="w-full bg-white flex flex-col gap-10 p-6 border-[0.5px] border-[#D4D4D4] shadow-lg rounded-2xl">
-            <DashboardSettingsVisibilityRequirements imageCount={imageCount} serviceCount={serviceCount}/>            
+            <DashboardSettingsVisibilityRequirements imageCount={imageCount} serviceCount={serviceCount} />
 
-            <div className='flex flex-row gap-5 px-3'>
-              <p className='text-md text-main-black '>Publikuj</p>
-              <DashboardSettingsVisibilityToggle isDisabled={isToggleDisabled} isPublic={isPublic} />
+            <div className="flex flex-row gap-5 px-3">
+              <p id="publish-label" className="text-base text-main-black">Publikuj</p>
+              <DashboardSettingsVisibilityToggle isDisabled={isToggleDisabled} isPublic={isPublic} labelledBy="publish-label" />
             </div>
           </div>
         </div>
@@ -37,7 +44,3 @@ export default function VisibilitySetting() {
     </div>
   )
 }
-
-
-
-    

@@ -1,27 +1,8 @@
-import { updateBusinessSocialMediaLinks } from "@/app/dashboard/settings/actions"
+'use client'
 import { BusinessSocialLinks } from "@/lib/schema"
-import { useModalStore, useToastStore } from "@/lib/store"
-import { useMutation, useQueryClient } from "@tanstack/react-query"
+import { useSettingsMutation } from "./useSettingsMutation"
+import { SETTINGS_BUSINESS_QUERY_KEY } from "./useSettingsBusinessData"
+import { updateBusinessSocialMediaLinks } from "@/actions/dashboard/settings/actions"
 
-export const useSettingUpdateSocialLinks = () => {
-  const queryClient = useQueryClient()
-  const showToast = useToastStore(store => store.showToast) 
-  const closeModal = useModalStore(store => store.closeModal) 
-  
-  return useMutation({
-      mutationKey: ["updateSocialLinks"],
-      mutationFn:  async (data:BusinessSocialLinks) => {
-        const response = await updateBusinessSocialMediaLinks(data)
-        if(!response.success){
-          showToast("Zapisano zmiany", "success")
-          return 
-        }
-        return response.data
-    },
-    onSuccess() {
-      showToast("Zapisano zmiany", "success")
-      closeModal()
-      queryClient.invalidateQueries({ queryKey: ["getBusinessInformationForSettings"] })
-    },
-  }) 
-}
+export const useSettingUpdateSocialLinks = () =>
+  useSettingsMutation<BusinessSocialLinks>(updateBusinessSocialMediaLinks, [SETTINGS_BUSINESS_QUERY_KEY])

@@ -1,17 +1,17 @@
 'use client'
 import { useState } from 'react';
-import { DashboardSettingsWorkingDaysGrid }  from '@/components/dashboard/settings/working-days/dashboard-settings-working-days-grid';
-import { DashboardSettingsBreadcrumb } from '@/components/dashboard/settings/dashboard-settings-breadcrumb';
-import { SettingsPageHeader } from "@/components/dashboard/settings/settings-page-header";
-import { DasboardSettingsSideMenu } from '@/components/dashboard/settings/dashboard-settings-side-menu';
+import { DashboardSettingsWorkingDaysGrid }  from '@/components/dashboard/settings/working-days/DashboardSettingsWorkingDaysGrid';
+import { DashboardSettingsBreadcrumb } from '@/components/dashboard/settings/DashboardSettingsBreadcrumb';
+import { SettingsPageHeader } from "@/components/dashboard/settings/SettingsPageHeader";
 import { Spinner } from '@/components/spinner';
 import { Error } from '@/components/error';
-import { DashboardSettingWorkingDaysEditButton } from '@/components/dashboard/settings/working-days/dashboard-settings-working-days-edit-button';
-import { useSettingsBusinessWorkingHours } from '@/lib/hooks/dashboard/useSettingsBusinessWorkingHours';
+import { DashboardSettingWorkingDaysEditButton } from '@/components/dashboard/settings/working-days/DashboardSettingsWorkingDaysEditButton';
+import { useSettingsWorkingHours } from '@/lib/hooks/dashboard/useSettingsWorkingHours';
+import { DashboardSettingsSideMenu } from '@/components/dashboard/settings/DashboardSettingsSideMenu';
 
 export default function DashboardSettingsWorkingDays() {
   const [openView, setOpenView] = useState<string>("working-days")
-  const {data:businessWorkingHours, status} = useSettingsBusinessWorkingHours()
+  const {data:businessWorkingHours, status} = useSettingsWorkingHours()
   if(status == "pending" ) return <Spinner/>
   if(status == "error") return <Error/>
 
@@ -19,7 +19,7 @@ export default function DashboardSettingsWorkingDays() {
     <div className='w-full flex h-full flex-col gap-5 overflow-scroll'>
       <DashboardSettingsBreadcrumb parentPage='Ustawienia' thisPage='Godziny pracy'/>
       <div className="w-full flex flex-col gap-8 md:flex-row">
-        <DasboardSettingsSideMenu changeViewFn={setOpenView} openView={openView} pages={[{title:"Godziny pracy", view: "working-days" }]}/>
+        <DashboardSettingsSideMenu changeViewFn={setOpenView} openView={openView} pages={[{title:"Godziny pracy", view: "working-days" }]}/>
         <div className="w-full flex flex-col gap-5 lg:max-w-1/2">
           <SettingsPageHeader title="Godziny pracy" description="Edytuj i zmieniaj godziny otwarcia twojego zakładu pracy"/>
           

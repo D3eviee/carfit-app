@@ -169,19 +169,29 @@ export type BusinessOnboardingAboutSchema = z.infer<typeof businessOnboardingAbo
 // Full account – used by the server action
 export const businessAccountSchema = businessOnboardingSchema.refine(passwordsMatch.check, passwordsMatch.options)
 
-export const workingDaysSchema = z
-  .array(
-    z
-      .object({
-        dayOfWeek: z.string().refine((day) => DAYS_OF_WEEK.includes(day), "Nieprawidłowy dzień"),
-        isOpen: z.boolean(),
-        open: z.string().regex(TIME_RE, "Nieprawidłowa godzina"),
-        close: z.string().regex(TIME_RE, "Nieprawidłowa godzina"),
-      })
-      .refine((day) => !day.isOpen || day.open < day.close, "Godzina otwarcia musi być przed zamknięciem")
-  )
-  .length(7)
-  .refine((days) => new Set(days.map((day) => day.dayOfWeek)).size === 7, "Każdy dzień musi wystąpić raz")
+export const workingDaySchema = z
+  .object({
+    dayOfWeek: z.string().refine((day) => DAYS_OF_WEEK.includes(day), "Nieprawidłowy dzień"),
+    isOpen: z.boolean(),
+    open: z.string().regex(TIME_RE, "Nieprawidłowa godzina"),
+    close: z.string().regex(TIME_RE, "Nieprawidłowa godzina"),
+  })
+  .refine((day) => !day.isOpen || day.open < day.close, "Godzina otwarcia musi być przed zamknięciem")
+
+const uniqueDays = (days: { dayOfWeek: string }[]) => new Set(days.map((day) => day.dayOfWeek)).size === days.length
+
+// Onboarding – exactly 7 days
+export const workingDaysSchema = z.array(workingDaySchema).length(7).refine(uniqueDays, "Każdy dzień musi wystąpić raz")
+
+// Settings – 1 to 7 days, each at most once
+export const workingDaysUpdateSchema = z.array(workingDaySchema).min(1).max(7).refine(uniqueDays, "Każdy dzień musi wystąpić raz")
+
+export type WorkingDay = {
+  dayOfWeek: string
+  isOpen: boolean
+  open: string
+  close: string
+}
 
 //DASHBOARD
 // schema for changing personal information on dashboard profile page
@@ -288,39 +298,33 @@ export const addNewAppointmentManualSchema = z.object({
 export type AddNewAppointmentManual = z.infer<typeof addNewAppointmentManualSchema>
 
 
-// DASHBOARD -> SETTINGS
 export const locationSettingsSchema = z.object({
-  town: z
-    .string()
-    .min(1, { message: "Nie podano miasta" } ),
-  zipcode: z
-    .string()
-    .regex(/^\d{2}-\d{3}$/, { message: "Nieprawidłowy format kodu pocztowego" }),
-  district: z
-    .string()
-    .min(1, { message: "Nie podano dzielnicy" } ),
-  street: z
-    .string()
-    .min(1, { message: "Nie podano adresu" } ),
+  town: z.string().trim().min(1, "Nie podano miasta").max(60, "Nazwa miasta jest za długa"),
+  zipcode: z.string().trim().regex(/^\d{2}-\d{3}$/, "Nieprawidłowy format kodu pocztowego"),
+  district: z.string().trim().min(1, "Nie podano dzielnicy").max(60, "Nazwa dzielnicy jest za długa"),
+  street: z.string().trim().min(1, "Nie podano adresu").max(100, "Adres jest za długi"),
 })
 export type LocationSettings = z.infer<typeof locationSettingsSchema>
 
+
 // DASHBOARD -> SETTINGS
+// Empty, or a full http(s) address – nothing else is shown as a link on the public page
+const optionalUrlField = z
+  .string()
+  .trim()
+  .max(300, "Adres jest za długi")
+  .refine(
+    (value) => value === "" || (/^https?:\/\//i.test(value) && URL.canParse(value)),
+    "Podaj adres zaczynający się od https:// lub zostaw puste"
+  )
+
 export const businessSocialLinksSchema = z.object({
-  facebookUrl: z.string().trim().optional().refine(
-    val => !val || z.string().url().safeParse(val).success,
-    { message: "Podaj poprawny adres URL lub zostaw puste" }
-  ),
-  instagramUrl: z.string().trim().optional().refine(
-    val => !val || z.string().url().safeParse(val).success,
-    { message: "Podaj poprawny adres URL lub zostaw puste" }
-  ),
-  websiteUrl: z.string().trim().optional().refine(
-    val => !val || z.string().url().safeParse(val).success,
-    { message: "Podaj poprawny adres URL lub zostaw puste" }
-  ),
+  facebookUrl: optionalUrlField,
+  instagramUrl: optionalUrlField,
+  websiteUrl: optionalUrlField,
 })
 export type BusinessSocialLinks = z.infer<typeof businessSocialLinksSchema>
+
 
 // schema for adding service
 export const addNewCarSchema = z.object({
@@ -336,3 +340,14 @@ export const addNewCarSchema = z.object({
 })
 
 export type AddNewCar = z.infer<typeof addNewCarSchema>
+
+
+// DASHBOARD -> SETTINGS
+export const businessNameSchema = z.object({
+  businessName: z
+    .string()
+    .trim()
+    .min(1, "Brak nazwy biznesu")
+    .max(50, "Nazwa może mieć maksymalnie 50 znaków"),
+})
+export type BusinessName = z.infer<typeof businessNameSchema>

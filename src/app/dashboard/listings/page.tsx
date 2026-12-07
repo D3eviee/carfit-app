@@ -1,5 +1,5 @@
 'use client'
-import { DashboardPageHeader } from "@/components/dashboard/dashboard-page-header";
+import { DashboardPageHeader } from "@/components/dashboard/DashboardPageHeader";
 import { Spinner } from "@/components/spinner";
 import { Error } from "@/components/error";
 import { DashboardListingsItem } from "@/components/dashboard/listings/dashboard-listings-item";

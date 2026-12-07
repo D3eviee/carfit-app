@@ -1,7 +1,7 @@
 import { Review } from "@/lib/types";
 import { ServiceReviewItem } from "../../../service/service-reviews-item";
 import { ServiceReviewsSummary } from "../../../service/ServiceReviewsSummary";
-import { ModalButtonBack } from "../../../buttons/modal-back-button";
+import { ModalButtonBack } from "../../../buttons/ModalButtonBack";
 
 type ServiceReviewsModalProps = {
   reviewsData: Review[]

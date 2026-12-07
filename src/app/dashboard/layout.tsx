@@ -1,7 +1,7 @@
 import { SidebarNavigation } from "@/components/dashboard/sidebar/SidebarNavigation";
 import { ReactNode } from "react";
-import DashboardContentContainer from "@/components/dashboard/dashboard-content-container";
 import { DashboardMobileNavbar } from "@/components/dashboard/mobile-navbar/DashboardMobileNavbar";
+import { DashboardContentContainer } from "@/components/dashboard/DashboardContentContainer";
 
 export default function Layout({children}: {children: ReactNode}) {
   return (

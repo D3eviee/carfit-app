@@ -1,6 +1,6 @@
 "use client";
 import { DashboardServicesCategoryMenu } from "@/components/dashboard/services/dashboard-services-category-menu";
-import { DashboardPageHeader } from "@/components/dashboard/dashboard-page-header";
+import { DashboardPageHeader } from "@/components/dashboard/DashboardPageHeader";
 import { Spinner } from "@/components/spinner";
 import { Error } from "@/components/error";
 import { DashboardServicesServiceMenu }  from "@/components/dashboard/services/dashboard-services-service-menu";

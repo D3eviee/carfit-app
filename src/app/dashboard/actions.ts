@@ -291,37 +291,32 @@ export const getActiveMonthAppointments = async(date:Date) => {
   }
 }
 
+
+// DASHBOARD/SETTINGS/BUSINESS → name, address, links (never the password)
 export const getSettingsBusinessData = async () => {
+  const business = await businessAuth()
+  if (!business.success) return { success: false as const, message: "Brak autoryzacji. Zaloguj się." }
+
   try {
-    const business = await businessAuth()
-    if(!business.success) return {success: false, message: "Brak autoryzacji. Zaloguj się."}
-    
-    const serviceSettingsData = await prisma.business.findFirst({
-      where: {
-        id: business.id
-      },
+    const data = await prisma.business.findUnique({
+      where: { id: business.id },
       select: {
-        email: true, 
-        image: true, 
-        description: true,
-        name: true, 
-        owner: true, 
-        password: true, 
-        phone: true, 
-        street: true, 
+        name: true,
+        street: true,
         district: true,
         town: true,
         zipcode: true,
-        facebookUrl: true, 
+        facebookUrl: true,
         instagramUrl: true,
         websiteUrl: true,
-      }
+      },
     })
-    
-    return {success: false, data: serviceSettingsData}
+    if (!data) return { success: false as const, message: "Nie znaleziono serwisu" }
+
+    return { success: true as const, data }
   } catch (error) {
-    console.error(error)
-    return {success: false, message: "Wystąpił problem podczas pobierania danych"}
+    console.error("getSettingsBusinessData", error)
+    return { success: false as const, message: "Wystąpił problem podczas pobierania danych" }
   }
 }
 
