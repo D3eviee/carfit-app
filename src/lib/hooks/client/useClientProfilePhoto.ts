@@ -1,6 +1,5 @@
 'use client'
 import { useQuery } from "@tanstack/react-query";
-import { getClientPhoto } from "@/app/user/profile/actions";
 import { useToastStore } from "@/lib/store";
 
 export const useClientProfilePhoto = () => {

@@ -363,4 +363,4 @@ export const clientReviewSchema = z.object({
   comment: z.string().trim().max(1000, "Opinia może mieć maksymalnie 1000 znaków"),
 })
 // businessId is still accepted so existing callers compile – the server ignores it
-export type ClientReviewInput = z.infer<typeof clientReviewSchema> & { businessId?: string }
+export type ClientReviewInput = z.infer<typeof clientReviewSchema>

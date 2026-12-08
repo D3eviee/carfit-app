@@ -8,7 +8,7 @@ import { ProfileDeleteProfileButton } from "@/components/user/profile/ProfileDel
 import { ProfileCars } from "@/components/user/profile/ProfileCars";
 import { useClientProfileData } from "@/lib/hooks/client/profile/useClientProfileData";
 
-export default function Profile(){
+export default function ClientProfile(){
   const {data:userProfileData, status:userProfileDataStatus} = useClientProfileData()
   if (userProfileDataStatus === "pending") return <div className="flex pt-20"><Spinner color="#000"/></div>
   if(userProfileDataStatus == "error") return <Error/>

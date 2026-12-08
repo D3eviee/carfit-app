@@ -5,7 +5,7 @@ import { Spinner } from "../spinner";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useModalStore, useToastStore } from "@/lib/store";
 import { LoginDataSchema, loginDataSchema } from "@/lib/schema";
-import { signInUser } from "@/app/(auth)/(client)/sign-in/actions";
+import { signInUser } from "@/actions/auth/client/login/actions";
 
 
 export const BookingLoginForm = () =>  {

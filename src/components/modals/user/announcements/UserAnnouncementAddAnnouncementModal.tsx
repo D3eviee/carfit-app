@@ -10,8 +10,8 @@ import { useClientCars } from "@/lib/hooks/client/profile/useClientCars"
 import { SERVICES_CATEGORIES } from "@/lib/constants/search"
 import { UserAnnouncementModalLabel } from "./UserAnnouncementModalLabel"
 import { ExitModalButton } from "../../ExitModalButton"
-import { useClientAddAnnouncement } from "@/lib/hooks/client/useClientAddAnnouncement"
 import { UserAnnouncementModalInput } from "./UserAnnouncementModalInput"
+import { useClientAnnouncementAdd } from "@/lib/hooks/client/announcement/useClientAnnouncementAdd"
 
 const SELECT_CLASS =
   "w-full bg-[#F6F7FB] px-2 py-1.5 text-base text-[#191919] rounded-lg border outline-none border-transparent focus:border-[#CCC]"
@@ -22,7 +22,7 @@ export const UserAnnouncementAddAnnouncementModal = () => {
     defaultValues: { title: "", category: "", description: "", carId: "", town: "", district: "" },
   })
 
-  const { mutate: addAnnouncement, isPending } = useClientAddAnnouncement()
+  const { mutate: addAnnouncement, isPending } = useClientAnnouncementAdd()
 
   const { data: cars, status } = useClientCars()
   if (status === "pending") return <Spinner />

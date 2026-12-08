@@ -1,10 +1,10 @@
 'use client'
 import { Spinner } from "../../../spinner"
 import { ExitModalButton } from "../../ExitModalButton"
-import { useClientCloseAnnouncement } from "@/lib/hooks/client/useClientCloseAnnouncement"
+import { useClientAnnouncementClose } from "@/lib/hooks/client/announcement/useClientAnnouncementClose"
 
 export const UserAnnouncementCloseModal = ({ announcementId }: { announcementId: string }) => {
-  const { mutate: closeAnnouncement, isPending } = useClientCloseAnnouncement()
+  const { mutate: closeAnnouncement, isPending } = useClientAnnouncementClose()
 
   return (
     <div

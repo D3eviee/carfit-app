@@ -1,10 +1,10 @@
 'use client'
-import { useClientCancelAnnouncement } from "@/lib/hooks/client/useClientCancelAnnouncement"
+import { useClientAnnouncementCancel } from "@/lib/hooks/client/announcement/useClientAnnouncementCancel"
 import { Spinner } from "../../../spinner"
 import { ExitModalButton } from "../../ExitModalButton"
 
 export const UserAnnouncementCancelModal = ({ announcementId }: { announcementId: string }) => {
-  const { mutate: cancelAnnouncement, isPending } = useClientCancelAnnouncement()
+  const { mutate: cancelAnnouncement, isPending } = useClientAnnouncementCancel()
 
   return (
     <div

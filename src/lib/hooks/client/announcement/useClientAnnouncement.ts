@@ -1,6 +1,6 @@
 'use client'
-import { getClientAnnouncement } from "@/actions/client/announcments/actions"
 import { useQuery } from "@tanstack/react-query"
+import { getClientAnnouncement } from "@/actions/client/announcments/actions"
 
 export const CLIENT_ANNOUNCEMENT_QUERY_KEY = ["client-announcement"] as const
 

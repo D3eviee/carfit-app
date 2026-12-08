@@ -1,11 +1,11 @@
 'use client'
 import { Spinner } from "@/components/spinner"
 import { Error } from "@/components/error"
-import { useClientAnnouncements } from "@/lib/hooks/client/useClientAnnouncements"
 import { UserAnnouncementAddButton } from "@/components/user/announcements/UserAnnouncementAddButton"
 import { UserAnnouncementListItem } from "@/components/user/announcements/UserAnnouncementListItem"
+import { useClientAnnouncements } from "@/lib/hooks/client/announcement/useClientAnnouncements"
 
-export default function Announcements() {
+export default function ClientAnnouncements() {
   const { data: announcements, status } = useClientAnnouncements()
   if (status === "pending") return <Spinner />
   if (status === "error") return <Error />
