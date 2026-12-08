@@ -262,32 +262,18 @@ export const changeClientProfileData = z.object({
 })
 export type ChangeClientProfileData = z.infer<typeof changeClientProfileData> 
 
-// schema for adding service
+// DASHBOARD -> CALENDAR (shared by the form and the server action)
 export const addNewAppointmentManualSchema = z.object({
-  category: z
-    .string()
-    .min(1,  {message:"Wybierz kategorię usługi"}),
-  service: z
-    .string()
-    .min(1,  {message:"Wybierz usługę"}),
-  date: z
-    .string(),
-  time: z
-    .string(),
-  clientName: z
-    .string()
-    .min(1,  {message:"Podaj imię i nazwisko klient"}),
-  clientPhone: z
-    .string()
-    .transform((val) => val.replace(/\s/g, ''))
-    .refine((val) => /^\d{9}$/.test(val), { message: "Numer telefonu musi składać się z 9 cyfr"}),
-  clientCar: z
-    .string()
-    .min(1,  {message:"Podaj informacje o pojeździe"}),
-  description: z.string()
+  category: z.string().min(1, "Wybierz kategorię"),
+  service: z.string().min(1, "Wybierz usługę"),
+  date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Wybierz dzień"),
+  time: z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/, "Wybierz godzinę"),
+  clientName: z.string().trim().min(1, "Podaj imię i nazwisko").max(60, "Maksymalnie 60 znaków"),
+  clientPhone: phoneField,
+  clientCar: z.string().trim().max(60, "Maksymalnie 60 znaków"),
+  description: z.string().trim().max(250, "Maksymalnie 250 znaków"),
 })
 export type AddNewAppointmentManual = z.infer<typeof addNewAppointmentManualSchema>
-
 
 export const locationSettingsSchema = z.object({
   town: z.string().trim().min(1, "Nie podano miasta").max(60, "Nazwa miasta jest za długa"),
@@ -332,7 +318,6 @@ export const addNewCarSchema = z.object({
 
 export type AddNewCar = z.infer<typeof addNewCarSchema>
 
-
 // DASHBOARD -> SETTINGS
 export const businessNameSchema = z.object({
   businessName: z
@@ -342,3 +327,34 @@ export const businessNameSchema = z.object({
     .max(50, "Nazwa może mieć maksymalnie 50 znaków"),
 })
 export type BusinessName = z.infer<typeof businessNameSchema>
+
+// DASHBOARD -> LISTINGS
+export const offerSchema = z.object({
+  offer: z.string().trim().min(1, "Opisz swoją ofertę").max(1000, "Oferta może mieć maksymalnie 1000 znaków"),
+})
+export type Offer = z.infer<typeof offerSchema>
+
+
+
+// USER -> ANNOUNCEMENTS
+export const ANNOUNCEMENT_TITLE_MAX = 100
+export const ANNOUNCEMENT_PLACE_MAX = 60
+export const ANNOUNCEMENT_DESCRIPTION_MAX = 1000
+
+export const announcementSchema = z.object({
+  title: z
+    .string()
+    .trim()
+    .min(3, "Temat musi mieć co najmniej 3 znaki")
+    .max(ANNOUNCEMENT_TITLE_MAX, `Temat może mieć maksymalnie ${ANNOUNCEMENT_TITLE_MAX} znaków`),
+  category: z.string().refine((value) => SERVICES_CATEGORIES.some((category) => category.name === value), "Wybierz kategorię"),
+  carId: z.string().min(1, "Wybierz samochód").max(64, "Wybierz samochód"),
+  town: z.string().trim().min(2, "Podaj miasto").max(ANNOUNCEMENT_PLACE_MAX, "Nazwa miasta jest za długa"),
+  district: z.string().trim().min(2, "Podaj dzielnicę").max(ANNOUNCEMENT_PLACE_MAX, "Nazwa dzielnicy jest za długa"),
+  description: z
+    .string()
+    .trim()
+    .min(10, "Opis musi mieć co najmniej 10 znaków")
+    .max(ANNOUNCEMENT_DESCRIPTION_MAX, `Opis może mieć maksymalnie ${ANNOUNCEMENT_DESCRIPTION_MAX} znaków`),
+})
+export type Announcement = z.infer<typeof announcementSchema>

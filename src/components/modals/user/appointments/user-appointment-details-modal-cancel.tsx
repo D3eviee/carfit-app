@@ -1,10 +1,10 @@
 'use client'
 import { useModalStore } from "@/lib/store"
-import { DashboardAppointmentCancelModal } from "../../dashboard/appointment-cancel/dashboard-appointment-cancel-modal"
+import { DashboardCancelAppointmentModal } from "../../dashboard/appointment-cancel/DashboardCancelAppointmentModal"
 
 export const UserAppointmentDetailsModalCancel= ({appointmentId}:{appointmentId:string}) => {
   const openModal = useModalStore(store => store.openModal)
-  const handleOpenCancelModal = () => openModal(<DashboardAppointmentCancelModal appointmentId={appointmentId}/>)
+  const handleOpenCancelModal = () => openModal(<DashboardCancelAppointmentModal appointmentId={appointmentId}/>)
 
   return (
     <div className="w-full flex justify-center py-6">

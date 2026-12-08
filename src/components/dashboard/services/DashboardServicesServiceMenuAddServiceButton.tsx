@@ -1,7 +1,7 @@
 'use client'
 import { ServicesCategory } from "@/lib/types"
 import { useModalStore } from "@/lib/store"
-import { AddButton } from "@/components/buttons/add-button"
+import { AddButton } from "@/components/buttons/AddButton"
 import { DashboardServicesAddServiceModal } from "@/components/modals/dashboard/service/DashboardServicesAddServiceModal"
 
 export const DashboardServicesServiceMenuAddServiceButton = ({ categories }: { categories: ServicesCategory[] }) => {

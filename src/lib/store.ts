@@ -334,6 +334,8 @@ type SelectedListing = {
   updateOffering: (offer: string) => void
 }
 
+
+
 export const useActiveListingStore = create<SelectedListing>((set) => ({
   activeOffering: {
     id: "",

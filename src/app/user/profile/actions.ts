@@ -1,5 +1,5 @@
 'use server'
-import { logout, userAuth } from "@/lib/auth";
+import { userAuth } from "@/lib/auth";
 import prisma from "@/lib/db"
 import { deleteImageFromS3, uploadToS3 } from "@/lib/s3";
 import { ChangeClientProfileData, ChangePasswordInput, changePasswordSchema } from "@/lib/schema";
@@ -162,7 +162,7 @@ export const deleteClientProfileImage = async (imageUrl:string) => {
         if(!imageUrl) return { success: false, message: "Brak zdjęcia do usunięcia" }
 
         const user = await userAuth()
-        const userId = user.id
+        const userId = user
         if(!user.success) return {success: false, message:"Odmowa dostępu. Użytkownik niezalogowany"}
 
         const deleteResult = deleteImageFromS3(imageUrl)

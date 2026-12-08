@@ -1,14 +1,14 @@
 'use client'
-import { UserAnnouncementPageHeader } from "@/components/user/announcements/user-announcement-page-header";
-import { UserAnnouncmentPageOffers } from "@/components/user/announcements/user-announcement-page-offers";
 import { Spinner } from "@/components/spinner";
 import { Error } from "@/components/error";
 import { use } from "react";
 import { ChevronLeft } from "lucide-react";
 import Link from "next/link";
-import { UserAnnouncmentPageCancelAnnouncementButton } from "@/components/user/announcements/user-announcement-page-cancel-announcement-button";
-import { UserAnnouncmentPageCloseAnnouncementButton } from "@/components/user/announcements/user-announcement-page-close-announcement-button";
 import { useClientAnnouncement } from "@/lib/hooks/client/useClientAnnouncement";
+import { UserAnnouncmentCancelButton } from "@/components/user/announcements/UserAnnouncementCancelButton";
+import { UserAnnouncementCloseButton } from "@/components/user/announcements/UserAnnouncementCloseButton";
+import { UserAnnouncementHeader } from "@/components/user/announcements/UserAnnouncementHeader";
+import { UserAnnouncementOffers } from "@/components/user/announcements/UserAnnouncementOffers";
 
 export default function AnnouncementsPage({ params }: { params: Promise<{ id: string }> }){
   // getting business id from url
@@ -31,14 +31,14 @@ export default function AnnouncementsPage({ params }: { params: Promise<{ id: st
 
       <div className="w-full flex flex-row gap-12">
         <div className="w-full flex flex-col gap-8">
-          <UserAnnouncementPageHeader announcementData={announcement.announcementData}/>
-          <UserAnnouncmentPageOffers announcementOffers={announcement.announcementOffers}/>
+          <UserAnnouncementHeader announcementData={announcement.announcementData}/>
+          <UserAnnouncementOffers announcementOffers={announcement.announcementOffers}/>
         </div>
 
         { announcement.announcementData.status == "open" && 
           <div className="w-2/5 flex flex-col gap-4">
-            <UserAnnouncmentPageCancelAnnouncementButton announcementId={announcement.announcementData.id} /> 
-            <UserAnnouncmentPageCloseAnnouncementButton announcementId={announcement.announcementData.id} />
+            <UserAnnouncmentCancelButton announcementId={announcement.announcementData.id} /> 
+            <UserAnnouncementCloseButton announcementId={announcement.announcementData.id} />
           </div>
         }
       </div>

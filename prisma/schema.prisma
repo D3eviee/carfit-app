@@ -201,6 +201,7 @@ model Offer {
   business       Business     @relation(fields: [businessId], references: [id], onDelete: Cascade)
   announcementId String
   announcement   Announcement @relation(fields: [announcementId], references: [id], onDelete: Cascade)
+  @@unique([businessId, announcementId])
 }
 
 model Article {

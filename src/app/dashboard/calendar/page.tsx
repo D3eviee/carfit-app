@@ -1,5 +1,5 @@
-import { DashboardCalendar } from "@/components/dashboard/calendar/desktop/dashboard-calendar";
-import { DashboardCalendarMobile } from "@/components/dashboard/calendar/mobile/dashboard-calendar-mobile";
+import { DashboardCalendar } from "@/components/dashboard/calendar/desktop/DashboardCalendar";
+import { DashboardCalendarMobile } from "@/components/dashboard/calendar/mobile/DashboardCalendarMobile";
 
 export default function CalendarPage() {
   return (
@@ -8,7 +8,7 @@ export default function CalendarPage() {
       <DashboardCalendarMobile/>
 
       {/* DESKTOP VIEW */}
-      <DashboardCalendar/>
+      <DashboardCalendar/> 
     </div>
   );
 }

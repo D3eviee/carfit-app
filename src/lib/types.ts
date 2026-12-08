@@ -228,12 +228,3 @@ export type AppointmentDetails = {
     reservationId: string
   }
 }
-
-export type Announcement = {
-  title: string
-  category: string
-  description: string
-  carId: string
-  town: string
-  district: string
-}

@@ -68,7 +68,7 @@ export const getWorkingTimeData = async () => {
 }
 
 // getting working hours for business
-export const getWorkingTimeDataForNewAppointmet = async () => {
+export const getWorkingTimeDataForNewAppointment = async () => {
     try {
         const business = await businessAuth()
         if(!business.success) return {success: false, message: "No-authenticated. Log-in"}
