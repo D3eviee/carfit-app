@@ -1,7 +1,7 @@
 'use client'
 import { Spinner } from "../spinner";
 import { useDeleteOffer } from "@/lib/hooks/dashboard/useDeleteOffer";
-import { ExitModalButton } from "./exit-modal-button";
+import { ExitModalButton } from "./ExitModalButton";
 
 export default function DashboardListingsDeleteOfferModal({offerId}:{offerId:string}){
   const {mutate, isPending} = useDeleteOffer()

@@ -9,7 +9,7 @@ import { useSettingsWorkingHours } from "@/lib/hooks/dashboard/useSettingsWorkin
 import { useAddNewAppointmentManually } from "@/lib/hooks/dashboard/useAddNewAppointmentManully"
 import { Spinner } from "@/components/spinner"
 import { Error } from "@/components/error"
-import { ExitModalButton } from "../../exit-modal-button"
+import { ExitModalButton } from "../../ExitModalButton"
 import { DashboardCalendarModalCategorySelect } from "./DashboardCalendarModalCategorySelect"
 import { DashboardCalendarModalServiceSelect } from "./DashboardCalendarModalServiceSelect"
 import { DashboardCalendarModalDateSelect } from "./DashboardCalendarModalDateSelect"

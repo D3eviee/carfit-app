@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation"
 import { useQueryClient } from "@tanstack/react-query"
 import { useModalStore, useToastStore } from "@/lib/store"
 import { deleteBusinessAccount } from "@/app/dashboard/profile/actions"
-import { ExitModalButton } from "../../exit-modal-button"
+import { ExitModalButton } from "../../ExitModalButton"
 
 export const DashboardProfileDeleteAccountModal = () => {
   const router = useRouter()

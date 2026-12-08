@@ -250,17 +250,26 @@ export type AddService = z.infer<typeof addServiceSchema>
 export const changeClientProfileData = z.object({
   name: z
     .string()
-    .min(1, "Wprowadź imię i nazwisko"),
-  email: z
-    .string()
-    .min(1, "Wprowadź adres e-mail")
-    .email({message: "Nieprawidłowy adres email"}),
-  phone: z
-    .string()
-    .transform((val) => val.replace(/\s/g, ''))
-    .refine((val) => /^\d{9}$/.test(val), { message: "Numer telefonu musi składać się z 9 cyfr",})
+    .trim()
+    .min(1, "Wprowadź imię i nazwisko")
+    .max(80, "Imię i nazwisko może mieć maksymalnie 80 znaków"),
+  email: emailField,
+  phone: phoneField,
 })
-export type ChangeClientProfileData = z.infer<typeof changeClientProfileData> 
+export type ChangeClientProfileData = z.infer<typeof changeClientProfileData>
+
+// CLIENT PROFILE -> CARS
+export const addNewCarSchema = z.object({
+  brand: z.string().trim().min(1, "Podaj markę pojazdu").max(40, "Marka może mieć maksymalnie 40 znaków"),
+  model: z.string().trim().min(1, "Podaj model").max(40, "Model może mieć maksymalnie 40 znaków"),
+  year: z
+    .string()
+    .trim()
+    .regex(/^\d{4}$/, "Data musi zawierać dokładnie 4 cyfry")
+    .refine((value) => Number(value) >= 1900 && Number(value) <= new Date().getFullYear() + 1, "Podaj prawidłowy rok produkcji"),
+})
+export type AddNewCar = z.infer<typeof addNewCarSchema>
+
 
 // DASHBOARD -> CALENDAR (shared by the form and the server action)
 export const addNewAppointmentManualSchema = z.object({
@@ -284,6 +293,8 @@ export const locationSettingsSchema = z.object({
 export type LocationSettings = z.infer<typeof locationSettingsSchema>
 
 
+
+
 // DASHBOARD -> SETTINGS
 // Empty, or a full http(s) address – nothing else is shown as a link on the public page
 const optionalUrlField = z
@@ -301,22 +312,6 @@ export const businessSocialLinksSchema = z.object({
   websiteUrl: optionalUrlField,
 })
 export type BusinessSocialLinks = z.infer<typeof businessSocialLinksSchema>
-
-
-// schema for adding service
-export const addNewCarSchema = z.object({
-  brand: z
-    .string()
-    .min(1,  {message:"Podaj markę pojazdu"}),
-  model: z
-    .string()
-    .min(1,  {message:"Podaj model"}),
-  year: z
-    .string()
-    .regex(/^\d{4}$/, "Data musi zawierać dokładnie 4 cyfry")
-})
-
-export type AddNewCar = z.infer<typeof addNewCarSchema>
 
 // DASHBOARD -> SETTINGS
 export const businessNameSchema = z.object({
@@ -358,3 +353,14 @@ export const announcementSchema = z.object({
     .max(ANNOUNCEMENT_DESCRIPTION_MAX, `Opis może mieć maksymalnie ${ANNOUNCEMENT_DESCRIPTION_MAX} znaków`),
 })
 export type Announcement = z.infer<typeof announcementSchema>
+
+
+// CLIENT -> APPOINTMENTS -> REVIEWS
+export const clientReviewSchema = z.object({
+  appointmentId: z.string().min(1).max(64),
+  rate: z.number().int().min(1, "Wybierz ocenę").max(5, "Wybierz ocenę"),
+  title: z.string().trim().max(100, "Tytuł może mieć maksymalnie 100 znaków"),
+  comment: z.string().trim().max(1000, "Opinia może mieć maksymalnie 1000 znaków"),
+})
+// businessId is still accepted so existing callers compile – the server ignores it
+export type ClientReviewInput = z.infer<typeof clientReviewSchema> & { businessId?: string }

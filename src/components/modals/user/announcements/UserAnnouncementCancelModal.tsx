@@ -1,7 +1,7 @@
 'use client'
 import { useClientCancelAnnouncement } from "@/lib/hooks/client/useClientCancelAnnouncement"
 import { Spinner } from "../../../spinner"
-import { ExitModalButton } from "../../exit-modal-button"
+import { ExitModalButton } from "../../ExitModalButton"
 
 export const UserAnnouncementCancelModal = ({ announcementId }: { announcementId: string }) => {
   const { mutate: cancelAnnouncement, isPending } = useClientCancelAnnouncement()

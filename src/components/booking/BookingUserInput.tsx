@@ -1,5 +1,5 @@
 "use client"
-import { useClientCars } from "@/lib/hooks/client/cars/useClientCars"
+import { useClientCars } from "@/lib/hooks/client/profile/useClientCars"
 import { useAppointmentStore } from "@/lib/store"
 import { Spinner } from "../spinner"
 

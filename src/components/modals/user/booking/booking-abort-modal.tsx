@@ -1,7 +1,7 @@
 'use client'
 import { useParams, useRouter } from "next/navigation";
 import { useAppointmentStore, useCalendarStore, useModalStore } from "@/lib/store";
-import { ExitModalButton } from "../../exit-modal-button";
+import { ExitModalButton } from "../../ExitModalButton";
 
 export const BookingAbortModal = () =>  {
   const router = useRouter()

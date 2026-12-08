@@ -8,7 +8,7 @@ import { BookingSummary } from "@/components/booking/desktop/BookingSummary"
 import { BookingStatusBarMobile } from "@/components/booking/mobile/BookingStatusBarMobile"
 import { BookingServices } from "@/components/booking/BookingServices"
 import { ButtonBookingAbort } from "@/components/buttons/ButtonBookingAbort"
-import { BookingPreviousStepButton } from "@/components/buttons/booking-previous-step-button"
+import { BookingPreviousStepButton } from "@/components/buttons/BookingPreviousStepButton"
 import { BookingUserInput } from "./BookingUserInput"
 import { BookingSummaryMobile } from "./mobile/BookingSummaryMobile"
 

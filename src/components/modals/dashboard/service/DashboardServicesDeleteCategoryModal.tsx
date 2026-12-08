@@ -2,7 +2,7 @@
 
 import { Spinner } from "@/components/spinner"
 import { useDeleteServiceCategory } from "@/lib/hooks/dashboard/useDeleteServiceCategory"
-import { ExitModalButton } from "../../exit-modal-button"
+import { ExitModalButton } from "../../ExitModalButton"
 
 export const DashboardServicesDeleteCategoryModal = ({ categoryId }: { categoryId: string }) => {
   const { mutate: deleteCategory, isPending } = useDeleteServiceCategory()

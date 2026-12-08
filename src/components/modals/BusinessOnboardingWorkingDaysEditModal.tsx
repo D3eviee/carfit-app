@@ -1,7 +1,7 @@
 import { useModalStore, useWorkingDays } from "@/lib/store";
 import { WorkingDay } from "@/lib/types";
 import { useState } from "react";
-import { ExitModalButton } from "./exit-modal-button";
+import { ExitModalButton } from "./ExitModalButton";
 
 const toTime = (minutes: number) =>
   `${String(Math.floor(minutes / 60)).padStart(2, "0")}:${String(minutes % 60).padStart(2, "0")}`

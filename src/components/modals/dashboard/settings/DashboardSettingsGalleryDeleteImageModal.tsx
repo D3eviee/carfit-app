@@ -1,6 +1,6 @@
 'use client'
 import { Spinner } from "@/components/spinner"
-import { ExitModalButton } from "../../exit-modal-button"
+import { ExitModalButton } from "../../ExitModalButton"
 import { useSettingsDeleteImage } from "@/lib/hooks/dashboard/useSettingsDeleteImage"
 
 export const DashboardSettingsGalleryDeleteImageModal = ({ imageId }: { imageId: string }) => {

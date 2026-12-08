@@ -3,7 +3,7 @@ import { useTransition } from "react"
 import { useRouter } from "next/navigation"
 import { useQueryClient } from "@tanstack/react-query"
 import { useMobileNavigationStore, useModalStore, useToastStore } from "@/lib/store"
-import { ExitModalButton } from "./exit-modal-button"
+import { ExitModalButton } from "./ExitModalButton"
 import { logout } from "@/actions/auth/logout/actions"
 
 export const LogoutModal = () => {

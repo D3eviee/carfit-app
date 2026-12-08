@@ -1,12 +1,12 @@
 'use client'
 import { Spinner } from "@/components/spinner";
 import { Error } from "@/components/error";
-import { UserProfileHeader } from "@/components/user/profile/user-profile-header";
-import { UserProfileData } from "@/components/user/profile/user-profile-data";
-import { UserProfileSecurity } from "@/components/user/profile/user-profile-security";
-import { UserProfileDeleteProfileButton }  from "@/components/user/profile/user-profile-delete-profile-button";
-import { UserProfileCars } from "@/components/user/profile/user-profile-cars";
-import { useClientProfileData } from "@/lib/hooks/client/useClientProfileData";
+import { ProfileHeader } from "@/components/user/profile/ProfileHeader";
+import { ProfileSecurity } from "@/components/user/profile/ProfileSecurity";
+import { ProfileData } from "@/components/user/profile/ProfileData";
+import { ProfileDeleteProfileButton } from "@/components/user/profile/ProfileDeleteProfileButton";
+import { ProfileCars } from "@/components/user/profile/ProfileCars";
+import { useClientProfileData } from "@/lib/hooks/client/profile/useClientProfileData";
 
 export default function Profile(){
   const {data:userProfileData, status:userProfileDataStatus} = useClientProfileData()
@@ -18,19 +18,19 @@ export default function Profile(){
 
   return (
     <div className="w-full h-full pb-4  flex flex-col gap-5 px-4 sm:px-[100px] md:px-[150px] lg:px-[300px]">
-      <UserProfileHeader headerData={headerData}/>  
+      <ProfileHeader headerData={headerData}/>  
       <div className="flex flex-col lg:flex-row gap-5">
         <div className="w-full lg:w-2/3 flex flex-col gap-5">     
-          <UserProfileData userData={userProfileData}/>
-          <UserProfileSecurity/>
+          <ProfileData userData={userProfileData}/>
+          <ProfileSecurity/>
           <div className="w-full hidden lg:block">
-            <UserProfileDeleteProfileButton/>
+            <ProfileDeleteProfileButton/>
           </div>     
         </div>
         <div className="w-full lg:w-1/3 flex flex-col">
-          <UserProfileCars userCars={cars}/>
+          <ProfileCars userCars={cars}/>
           <div className="w-full lg:hidden">
-            <UserProfileDeleteProfileButton/>
+            <ProfileDeleteProfileButton/>
           </div>
         </div>
       </div>  

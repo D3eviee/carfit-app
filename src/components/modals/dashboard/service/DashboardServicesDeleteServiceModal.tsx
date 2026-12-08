@@ -1,6 +1,6 @@
 'use client'
 import { Spinner } from "@/components/spinner"
-import { ExitModalButton } from "../../exit-modal-button"
+import { ExitModalButton } from "../../ExitModalButton"
 import { useDeleteService } from "@/lib/hooks/dashboard/useDeleteService"
 
 export const DashboardServicesDeleteServiceModal = ({ serviceId }: { serviceId: string }) => {

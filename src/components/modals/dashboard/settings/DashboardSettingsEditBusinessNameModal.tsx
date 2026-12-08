@@ -7,7 +7,7 @@ import { Spinner } from "@/components/spinner"
 import { FormError } from "@/components/forms/FormError"
 import { FormLabel } from "@/components/forms/FormLabel"
 import { FormInput } from "@/components/forms/FormInput"
-import { ExitModalButton } from "../../exit-modal-button"
+import { ExitModalButton } from "../../ExitModalButton"
 
 export const DashboardSettingsEditBusinessNameModal = ({ businessName }: { businessName: string }) => {
   const { register, handleSubmit, watch, formState: { errors } } = useForm<BusinessName>({

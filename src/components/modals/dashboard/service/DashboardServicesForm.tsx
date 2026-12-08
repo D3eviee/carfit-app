@@ -9,7 +9,7 @@ import { Spinner } from "@/components/spinner"
 import { FormError } from "@/components/forms/FormError"
 import { FormLabel } from "@/components/forms/FormLabel"
 import { FormInput } from "@/components/forms/FormInput"
-import { ExitModalButton } from "../../exit-modal-button"
+import { ExitModalButton } from "../../ExitModalButton"
 
 const fieldClass = "w-full bg-[#F6F7FB] px-2 text-base text-[#191919] rounded-lg border outline-none border-transparent focus:border-[#CCC]"
 
