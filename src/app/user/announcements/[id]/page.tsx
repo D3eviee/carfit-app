@@ -46,3 +46,5 @@ export default function AnnouncementPage({ params }: { params: Promise<{ id: str
     </div>
   )
 }
+
+ 
